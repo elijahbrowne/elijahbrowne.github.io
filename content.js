@@ -64,7 +64,7 @@ export const PROJECTS = [
   { title: "Patient Information Confidentiality Policy Review", slug: "patient-information-confidentiality-policy-review", img: IMG.fernwood, skills: ["Scenario-Based Learning", "Action Mapping", "Gamification", "Feedback Design", "Storyboarding"], tools: ["Claude Code", "JavaScript", "Canva", "SCORM"], cta: "Read More" },
   { title: "Sending a Professional Email", slug: "sending-a-professional-email", img: IMG.email, skills: ["Scenario-Based Learning", "Assessment Design", "Accessibility", "Video Production", "Storyboarding"], tools: ["Articulate Storyline 360", "Canva", "DaVinci Resolve"], cta: "Read More" },
   { title: "Smartphone Content Creation: Mastering Framing and Audio", slug: "smartphone-content-creation", img: IMG.smartphone, skills: ["Scenario-Based Learning", "Backward Design", "Assessment Design", "Video Production", "ADDIE"], tools: ["Articulate Rise 360", "Canva"], cta: "Read More" },
-  { title: "Designing With Gemini Notebook", slug: "designing-with-gemini-notebook", img: IMG.stuartHall, skills: ["Microlearning", "AI-Assisted Learning", "Blended Learning", "Performance Support", "Prompt Design", "Curriculum Design", "Stakeholder Collaboration", "eLearning Development", "Media Literacy", "Articulate Rise 360"], tools: ["Articulate Rise 360", "Gemini Notebook"], cta: "Read More" },
+  { title: "Designing With Gemini Notebook", slug: "designing-with-gemini-notebook", img: IMG.stuartHall, skills: ["Microlearning", "AI-Assisted Learning", "Blended Learning", "Performance Support", "Prompt Design", "Curriculum Design", "Stakeholder Collaboration", "eLearning Development", "Media Literacy"], tools: ["Articulate Rise 360", "Gemini Notebook"], cta: "Read More" },
   { title: "Task Monsters", slug: "task-monsters", img: IMG.taskMonsters, skills: ["Gamification", "Interaction Design", "User-Centered Design", "Prototyping", "AI-Assisted Design"], tools: ["Base44", "Figma", "JavaScript"], cta: "Read More" },
 ];
 export const RESOURCES = [
@@ -274,7 +274,7 @@ export const ALT = {
 
 // Each project's skills are listed once (in PROJECTS); cards and case studies both display them.
 PROJECTS.forEach((p) => {
-  p.skillList = [...new Set([...p.skills, ...(p.tools || [])])]; // tools are searchable but not shown (unless also listed as a skill)
+  p.skillList = [...p.skills, ...(p.tools || [])]; // tools are searchable but not shown
   p.skills = "Skills: " + p.skills.join(", ");
 });
 const counts = {};
