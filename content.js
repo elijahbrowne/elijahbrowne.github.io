@@ -17,16 +17,8 @@ export const IMG = {
   fernwood: "images/fernwood/call.jpg",
 };
 
-// Home page short intro, shown above the "In this portfolio" cards.
+// Home page short intro.
 export const INTRO = "I’m an educator and instructional designer with two-plus years of secondary teaching and a background in educational media. I design learning that starts with the learner: clear objectives, real-world practice, and technology used with purpose. One of my classroom assignments was featured in the 2024 EDUCAUSE Horizon Report: Teaching and Learning Edition.";
-
-// Home page "In this portfolio" cards.
-export const HIGHLIGHTS = [
-  { icon: "🎯", lead: "Scenario-based eLearning", text: "built in Articulate Storyline and Rise, where learners practice real decisions, from customer conversations to workplace email." },
-  { icon: "✨", lead: "AI-assisted learning", text: "designed with intention: AI simulations and Gemini Notebooks that keep learners practicing and educators in control." },
-  { icon: "🏫", lead: "Classroom-tested curriculum", text: "shaped by years of teaching media literacy, life skills, and financial literacy to real students." },
-  { icon: "🎬", lead: "Video and multimedia", text: "from award-winning documentary editing to video storytelling that brings ideas to life." },
-];
 
 export const ABOUT = [
   "I’m an educator and instructional designer who enjoys bringing together education, technology, and creativity to create meaningful learning experiences.",
