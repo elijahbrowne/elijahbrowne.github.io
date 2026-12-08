@@ -311,7 +311,7 @@ DETAILS["designing-with-gemini-notebook"] = {
       tryIt: "https://notebook.google.com/notebook/e34b57e2-1097-4182-9f3a-0708175f5843",
       body: [
       ["h3", "Summary"],
-      ["p", "The Understanding Reception Theory Notebook is an AI-supported learning experience designed to help learners explore Stuart Hall’s Encoding/Decoding Model and develop a deeper understanding of how audiences interpret media."],
+      ["p", "The [Understanding Reception Theory Notebook](https://notebook.google.com/notebook/e34b57e2-1097-4182-9f3a-0708175f5843) is an AI-supported learning experience designed to help learners explore Stuart Hall’s Encoding/Decoding Model and develop a deeper understanding of how audiences interpret media."],
       ["p", "Built in Gemini Notebook, the experience uses a curated collection of sources as the foundation for an interactive, conversational learning environment. Rather than asking AI to replace instruction, the project explores how it can give learners another way to engage with material they have already encountered in the classroom."],
       ["aside", [
         ["h3", "Understanding the Learner"],
