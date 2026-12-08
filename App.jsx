@@ -327,7 +327,7 @@ function Block({ b }) {
   if (t === "h4") return <h4>{v}</h4>;
   if (t === "ul") return <ul>{v.map((s) => <li key={s}>{s}</li>)}</ul>;
   if (t === "ol") return <ol>{v.map((s) => <li key={s}>{s}</li>)}</ol>;
-  if (t === "quote") return <blockquote className="quote">{v}{w && <footer>{w}</footer>}</blockquote>;
+  if (t === "quote") return <blockquote className="quote">{v}{w && <footer><Rich text={w} /></footer>}</blockquote>;
   // Text with a boxed list beside it: ["aside", blocks, box heading, list items]
   if (t === "aside") return (
     <div className="aside-row">
@@ -523,7 +523,7 @@ const movedTo = (p) => {
 };
 // Contact and download clicks, from any page.
 const trackLink = (a) => {
-  const linkedin = /(^|\.)linkedin\.com$/i.test(a.hostname);
+  const linkedin = a.href === LINKEDIN; // only Elijah's own profile counts as a contact click
   if (a.protocol === "mailto:" || linkedin || /contact/i.test(a.textContent)) {
     track("event", "contact_click", { link_type: a.protocol === "mailto:" ? "email" : linkedin ? "linkedin" : "other", link_url: a.href });
   }
