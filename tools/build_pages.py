@@ -7,11 +7,23 @@ with its own <title>, description, Open Graph tags and a <noscript> summary.
 Link previewers (LinkedIn, Slack) and non-JS tools read those; browsers boot
 the same app on every page.
 
-Re-run after changing a project's title, sub or cover in content.js, or adding
-a project:   python3 tools/build_pages.py
+It also writes sitemap.xml and robots.txt, adds a schema.org Person/WebSite
+block to every page, and pre-renders each page's text into the HTML (using
+headless Chrome on a local server) so crawlers that don't run JavaScript still
+read the full page. The pre-rendered copy is hidden; the app replaces it on load.
+
+Re-run after changing a project's title, sub or cover in content.js, adding a
+project, or changing case study text:   python3 tools/build_pages.py
 """
+import concurrent.futures
 import html
+import http.server
+import json
 import re
+import subprocess
+import tempfile
+import threading
+import urllib.parse
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -21,7 +33,9 @@ EMAIL = "elijahbrowne48@gmail.com"
 LINKEDIN = "https://www.linkedin.com/in/elijahb0509/"
 
 content = (ROOT / "content.js").read_text()
-template = (ROOT / "index.html").read_text()
+# index.html is both the template and an output, so clear the last run's pre-rendered text first
+template = re.sub(r"<!--prerender:start-->.*?<!--prerender:end-->", "<!--prerender:start--><!--prerender:end-->",
+                  (ROOT / "index.html").read_text(), flags=re.S)
 
 
 def const_string(name):
@@ -41,6 +55,15 @@ for slug, img, skills in re.findall(r'\{ title: "[^"]+", slug: "([^"]+)", img: I
     projects.append({"slug": slug, "title": title, "sub": sub, "img": IMG[img], "skills": re.findall(r'"([^"]+)"', skills)})
 
 e = lambda s: html.escape(s.replace('\\"', '"'), quote=True)
+
+# Who the site is about, for search engines (schema.org). Same block on every page.
+LD = json.dumps({"@context": "https://schema.org", "@graph": [
+    {"@type": "WebSite", "@id": ORIGIN + "/#site", "url": ORIGIN + "/", "name": NAME, "publisher": {"@id": ORIGIN + "/#me"}},
+    {"@type": "Person", "@id": ORIGIN + "/#me", "name": NAME, "url": ORIGIN + "/",
+     "jobTitle": "Instructional Designer", "image": f"{ORIGIN}/{IMG['home']}", "sameAs": [LINKEDIN],
+     "description": "Educator and instructional designer: scenario-based eLearning in Storyline and Rise, AI-assisted learning, and classroom-tested curriculum.",
+     "knowsAbout": ["Instructional Design", "eLearning Development", "Scenario-Based Learning", "Articulate Storyline 360", "Articulate Rise 360", "AI-Assisted Learning", "Curriculum Design"]},
+]}).replace("</", "<\\/")
 project_links = "".join(f'<li><a href="/project-page/{p["slug"]}/">{e(p["title"])}</a></li>' for p in projects)
 
 
@@ -59,6 +82,7 @@ def page(path, title, desc, img, heading, extra="", index=True):
         f'  <meta property="og:image" content="{ORIGIN}/{img}" />',
         # the 400x400 headshot reads as a small square card; project covers as a large one
         f'  <meta name="twitter:card" content="{"summary" if img == IMG["home"] else "summary_large_image"}" />',
+        f'  <script type="application/ld+json">{LD}</script>',
         "  ",
     ])
     noscript = (f"<noscript><h1>{e(heading)}</h1><p>{e(desc)}</p>{extra}"
@@ -125,3 +149,61 @@ for rel, text in pages.items():
     f.parent.mkdir(parents=True, exist_ok=True)
     f.write_text(text)
     print("wrote", rel)
+
+# Sitemap: every real page (not the 404 or the forwarding stubs).
+routes = {"index.html": "/", "about/index.html": "/about/", "project-page/index.html": "/project-page/"}
+routes.update({f'project-page/{p["slug"]}/index.html': f'/project-page/{p["slug"]}/' for p in projects})
+(ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                                  + "".join(f"  <url><loc>{ORIGIN}{u}</loc></url>\n" for u in routes.values()) + "</urlset>\n")
+print("wrote sitemap.xml")
+
+# robots.txt: point to the sitemap; keep the exported lessons and game (shown inside case studies) out of results.
+demos = sorted({urllib.parse.quote(urllib.parse.unquote(d), safe="()") for d in re.findall(r'"([^"/]+)/[^"]*\.html"', content)})
+(ROOT / "robots.txt").write_text("User-agent: *\n" + "".join(f"Disallow: /{d}/\n" for d in demos) + f"\nSitemap: {ORIGIN}/sitemap.xml\n")
+print("wrote robots.txt")
+
+
+# Pre-render: load each page in headless Chrome from a local server, take the text the app drew, and put it
+# in the page's HTML (hidden). Analytics is blocked so these loads never count as visits.
+CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+
+
+class Quiet(http.server.SimpleHTTPRequestHandler):
+    def __init__(self, *a, **k):
+        super().__init__(*a, directory=str(ROOT), **k)
+
+    def log_message(self, *a):
+        pass
+
+
+def clean(h):
+    h = re.sub(r"<style>.*?</style>", "", h, flags=re.S)  # the app's own CSS
+    h = re.sub(r"<(iframe|video|canvas|svg)\b.*?</\1>", "", h, flags=re.S)  # nothing in the hidden copy loads
+    return re.sub(r"<(img|link|source)\b[^>]*>", "", h)
+
+
+def render(port, path):
+    with tempfile.TemporaryDirectory() as prof:
+        dom = subprocess.run([CHROME, "--headless", "--disable-gpu", f"--user-data-dir={prof}", "--virtual-time-budget=30000",
+                              "--host-resolver-rules=MAP www.googletagmanager.com ~NOTFOUND, MAP *.google-analytics.com ~NOTFOUND",
+                              "--dump-dom", f"http://127.0.0.1:{port}{path}"], capture_output=True, text=True, timeout=180).stdout
+    m = re.search(r'<div id="root">(.*?)</div>\s*<!--noscript:start-->', dom, re.S)
+    if not m or 'class="site"' not in m.group(1) or "<main" not in m.group(1):
+        raise SystemExit(f"pre-render failed for {path}: the app didn't draw the page")
+    return clean(m.group(1))
+
+
+if not Path(CHROME).exists():
+    raise SystemExit("Google Chrome not found: pages were written without pre-rendered text")
+srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Quiet)
+threading.Thread(target=srv.serve_forever, daemon=True).start()
+try:
+    with concurrent.futures.ThreadPoolExecutor(4) as pool:
+        done = dict(zip(routes, pool.map(lambda u: render(srv.server_address[1], u), routes.values())))
+finally:
+    srv.shutdown()
+for rel, body in done.items():
+    f = ROOT / rel
+    f.write_text(f.read_text().replace("<!--prerender:start--><!--prerender:end-->",
+                                       f'<!--prerender:start--><div class="prerender" hidden>{body}</div><!--prerender:end-->'))
+    print("pre-rendered", rel, f"({len(body) // 1024} KB)")

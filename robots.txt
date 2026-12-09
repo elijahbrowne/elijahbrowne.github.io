@@ -1,0 +1,8 @@
+User-agent: *
+Disallow: /Building%20a%20Gemini%20Notebook/
+Disallow: /Sending%20a%20Professional%20Email/
+Disallow: /Smartphone%20content%20creation/
+Disallow: /Turning%20Shoppers%20into%20Cardholders%20(1)/
+Disallow: /fernwood-course/
+
+Sitemap: https://elijahbrowne.github.io/sitemap.xml
