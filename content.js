@@ -41,6 +41,38 @@ export const CERTS = [
   { t: "Accessible Elearning in Articulate 360", sub: "LinkedIn Learning · 2026" },
   { t: "Elearning Essentials: Instructional Design", sub: "LinkedIn Learning · 2026" },
 ];
+// About page "Skills": grouped by project stage. `projects` are slugs (the count is how many); `cert` names a CERTS entry.
+export const SKILLS = [
+  { stage: "Analyze", items: [
+    { t: "Stakeholder and SME collaboration", d: "Working with experts and stakeholders to get the content right.", projects: ["designing-with-gemini-notebook"] },
+    { t: "Needs analysis", d: "Finding the gap between current and needed performance.", cert: "How to Conduct a Learning Needs Analysis" },
+  ]},
+  { stage: "Design", items: [
+    { t: "Curriculum design", d: "Planning the goals, sequence and content of a course.", projects: ["smartphone-content-creation", "designing-with-gemini-notebook"] },
+    { t: "Scenario-based learning", open: true, d: "Teaching through realistic, branching situations.", projects: ["turning-shoppers-into-cardholders", "patient-information-confidentiality-policy-review", "sending-a-professional-email", "smartphone-content-creation"] },
+    { t: "Assessment design", d: "Writing quizzes, knowledge checks and rubrics.", projects: ["sending-a-professional-email", "smartphone-content-creation"] },
+    { t: "Onboarding programs", d: "Getting new hires or customers up to speed." },
+    { t: "Storyboarding and scripting", d: "Planning screens, visuals and narration.", projects: ["turning-shoppers-into-cardholders", "patient-information-confidentiality-policy-review", "sending-a-professional-email"] },
+  ]},
+  { stage: "Develop", items: [
+    { t: "eLearning and microlearning", d: "Building self-paced courses and short modules.", projects: ["turning-shoppers-into-cardholders", "sending-a-professional-email", "smartphone-content-creation", "designing-with-gemini-notebook"] },
+    { t: "Job aids", d: "Quick guides and tools people use on the job.", projects: ["designing-with-gemini-notebook"] },
+    { t: "AI-assisted design", d: "Using AI tools to speed up design and content creation.", projects: ["designing-with-gemini-notebook", "task-monsters"] },
+    { t: "Video-based learning", d: "Teaching through instructional and walkthrough videos.", projects: ["sending-a-professional-email", "smartphone-content-creation"] },
+    { t: "Help documentation", d: "Writing help articles and organizing a help library." },
+  ]},
+  { stage: "Deliver", items: [
+    { t: "Facilitation", d: "Leading live sessions and workshops. Two-plus years of secondary teaching." },
+    { t: "Presenting", d: "Presenting ideas clearly to a group, including #SEEDTalks: Election 2024." },
+    { t: "Product training", d: "Teaching users or staff how a product works." },
+  ]},
+];
+export const BUILDING = [
+  { t: "Learning analytics and evaluation", d: "Measuring whether training worked.", cert: "xAPI Fundamentals - Track Learning with Greater Detail" },
+  { t: "Project management", d: "Planning scope, timelines and deliverables." },
+  { t: "Adult learning principles", d: "Designing for how adults learn." },
+  { t: "Accessible design", d: "Making learning usable for everyone (UDL, WCAG, 508)." },
+];
 export const AWARDS = [
   { t: "Student Production Award for Short or Long Form Video Essay", sub: "National Academy of Television Arts & Sciences Upper Midwest Foundation · 2025" },
   { t: "Celebrating Scholarship and Creativity Day Spotlight", sub: "College of Saint Benedict's and Saint John's University · 2024" },

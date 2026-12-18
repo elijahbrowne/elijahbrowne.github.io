@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import {
-  RESUME, EMAIL, LINKEDIN, TAGLINE, IMG, ALT, INTRO, ABOUT, PUBLICATIONS, CERTS, AWARDS,
+  RESUME, EMAIL, LINKEDIN, TAGLINE, IMG, ALT, INTRO, ABOUT, PUBLICATIONS, CERTS, AWARDS, SKILLS, BUILDING,
   PROJECTS, RESOURCES, VIDEOS, DETAILS, SKILL_COUNTS, GLANCE, TOOLS, MOVED,
 } from "./content";
 
@@ -177,10 +177,68 @@ function About() {
           <Img className="about-i" src="images/about.jpg" alt="Elijah standing beside a row of computers, looking on as students work at their screens during a class session. The photo is black and white except for Elijah, who is in color." />
         </div>
       </section>
+      <Skills />
       <Entries title="Publications and Presentations" items={PUBLICATIONS} />
       <Entries title="Certifications" items={CERTS} />
       <Entries title="Awards" items={AWARDS} />
     </>
+  );
+}
+
+/* ---------- about: skills by project stage ---------- */
+// Where a skill shows up: its projects (titles from PROJECTS) and its certificate (href from CERTS).
+function SkillLinks({ s }) {
+  const cert = s.cert && CERTS.find((c) => c.t === s.cert);
+  const links = [
+    ...(s.projects || []).map((slug) => ({ href: `/project-page/${slug}/`, text: PROJECTS.find((p) => p.slug === slug)?.title || slug })),
+    ...(cert?.href ? [{ href: cert.href, text: `${cert.t} certificate`, ext: true }] : []),
+  ];
+  return links.length > 0 && (
+    <ul className="sk-links">
+      {links.map((l) => <li key={l.href}><a href={l.href} {...(l.ext ? { target: "_blank", rel: "noreferrer" } : {})}>{l.text}</a></li>)}
+    </ul>
+  );
+}
+function Skills() {
+  return (
+    <section className="wrap sec" aria-labelledby="skills-h">
+      <h2 id="skills-h">Skills</h2>
+      <p className="sk-intro">What I bring to each stage of a project. Numbers show how many portfolio projects use the skill. Open one to see where.</p>
+      <div className="sk-cols">
+        {SKILLS.map((g) => (
+          <div className="sk-col" key={g.stage}>
+            <h3 className="sk-stage">{g.stage}</h3>
+            {g.items.map((s) => {
+              const n = (s.projects || []).length;
+              return (
+                <details className="sk" key={s.t} open={!!s.open}>
+                  <summary>
+                    <span className="sk-t">{s.t}</span>
+                    {n > 0 && <span className="sk-n"><span className="sr">, used in </span>{n}<span className="sr"> {n === 1 ? "project" : "projects"}</span></span>}
+                  </summary>
+                  <div className="sk-body">
+                    <p>{s.d}</p>
+                    <SkillLinks s={s} />
+                  </div>
+                </details>
+              );
+            })}
+          </div>
+        ))}
+      </div>
+      <div className="sk-next">
+        <h3>What I'm building next</h3>
+        <div className="sk-next-grid">
+          {BUILDING.map((s) => (
+            <div key={s.t}>
+              <h4>{s.t}</h4>
+              <p>{s.d}</p>
+              <SkillLinks s={s} />
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -719,6 +777,25 @@ input:focus,textarea:focus{outline:0;border-color:var(--accent)}
 .entries{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:1rem}
 .entry{border-left:3px solid var(--accent);padding:.2rem 0 .2rem 1rem}
 .entry h3{font-size:1.05rem;margin:0 0 .3rem}.entry p{margin:0;color:var(--mute)}
+.sk-intro{color:var(--mute);max-width:720px;margin:.25rem 0 1.75rem}
+.sk-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2rem}
+.sk-stage{font-family:var(--mono);font-weight:300;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0;padding-bottom:.6rem;border-bottom:2px solid var(--accent)}
+.sk{border-bottom:1px solid var(--line)}
+.sk summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:.5rem;min-height:48px;padding:.5rem 0}
+.sk summary::-webkit-details-marker{display:none}
+.sk summary::after{content:"+";content:"+" / "";margin-left:auto;padding-left:.5rem;font-family:var(--mono);font-size:1.1rem;line-height:1;color:var(--accent)}
+.sk[open] summary::after{content:"−";content:"−" / ""}
+.sk-t{font-weight:500;line-height:1.35}
+.sk-n{font-family:var(--mono);font-weight:300;font-size:.75rem;color:var(--mute);white-space:nowrap}
+.sk-body{padding:0 0 1rem}
+.sk-body p,.sk-next p{margin:0;color:var(--mute);font-size:.95rem;line-height:1.5}
+.sk-links{list-style:none;margin:.6rem 0 0;padding:0;display:grid;gap:.35rem;font-size:.92rem;line-height:1.4}
+.sk-next{border:1px solid var(--line);border-radius:14px;padding:1.25rem 1.5rem;margin-top:2.5rem}
+.sk-next h3{font-size:1.15rem;margin:0 0 1rem}
+.sk-next-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:1.25rem 2rem}
+.sk-next h4{font-size:1rem;margin:0 0 .3rem}
+@media(max-width:900px){.sk-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.sk-cols{grid-template-columns:1fr}}
 .gap{margin-top:4rem}
 .vid{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}
 .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
