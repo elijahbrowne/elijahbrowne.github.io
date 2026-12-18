@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Patient privacy lesson</title>
+<meta name="claude:search" content="eLearning lesson on patient privacy for the fictional Fernwood Health Clinic. A side menu steps through six narrated slides, then a pixel-art office game with five privacy calls. Getting four right unlocks two PDF downloads. Dark green and amber. Also: course player, HIPAA-style training module.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Poppins:wght@400;500&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F2F7F5,#0f1c1a);--ink:light-dark(#17282B,#e8f1ee);--soft:light-dark(#46595b,#a9bdb8);--green:light-dark(#1F6B5C,#7fd0bd);--deep:#123f36;--amber:#F4B740;--slot:light-dark(#e0ebe7,#1b2f2b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;display:grid;grid-template-columns:270px minmax(0,1fr);min-height:100vh}
+h1,h2{font-family:Poppins,"Segoe UI",sans-serif;font-weight:400;line-height:1.2;margin:0;text-wrap:balance}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+aside{background:var(--deep);color:#fff;padding:14px 0}
+aside h1{font-size:20px;padding:0 22px 20px}
+ol{list-style:none;margin:0;padding:0}
+aside a{display:flex;align-items:center;min-height:50px;padding:8px 22px;color:#d3e5df;text-decoration:none;border-left:5px solid transparent}
+aside a:hover{color:#fff;background:#1a5146}
+aside a[aria-current]{color:#fff;font-weight:700;background:#1a5146;border-color:var(--amber)}
+main{padding:clamp(16px,2.6vw,36px);max-width:1240px;width:100%;margin-inline:auto}
+#slide{aspect-ratio:16/9;width:100%;border-radius:12px;overflow:hidden;background:var(--slot)}
+#slide img{width:100%;height:100%;object-fit:contain;display:block}
+#stage{overflow:hidden;border-radius:12px}#game{display:block;width:100%;height:100%;border:0;transform-origin:0 0}
+#done{background:var(--deep);color:#fff;border-radius:12px;padding:18px 22px;margin-bottom:16px}#done h2{font-size:24px}#done p{margin:6px 0 0}
+#done .get{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}#done .get a{background:var(--amber);color:#17282B;font-weight:700;text-decoration:none;border-radius:10px;min-height:46px;padding:10px 20px;display:flex;align-items:center}
+#script{margin:16px 0 0;max-width:75ch;font-size:17px}
+.row{display:flex;align-items:center;gap:14px;margin-top:16px}
+#voice{flex:1;display:flex;gap:12px;align-items:center}#voice button{flex:none;padding:0 16px;background:transparent;color:var(--green);border-color:transparent}#voice audio{flex:1;width:100%;display:block}
+button{font:700 16px "Atkinson Hyperlegible","Segoe UI",sans-serif;min-height:46px;padding:0 24px;border-radius:10px;border:2px solid #1F6B5C;background:#1F6B5C;color:#fff;cursor:pointer}
+#back{background:transparent;color:var(--green);border-color:var(--green)}button:disabled{opacity:.4;cursor:default}
+#tog{display:flex;align-items:center;gap:12px;background:transparent;border-color:transparent;color:#fff;padding:0 12px;margin:0 0 14px 8px}
+#tog:hover{background:#1a5146}#tog svg{width:24px;height:24px;flex:none}
+body.shut{grid-template-columns:68px minmax(0,1fr)}.shut aside h1,.shut aside nav,.shut #tog span{display:none}
+@media(max-width:820px){#tog{margin:0 0 8px 4px}.shut aside{padding-bottom:6px}body{display:block}aside{padding:14px 0 0}aside h1{font-size:17px;padding:0 16px 10px}ol{display:flex;overflow-x:auto}aside li{flex:none}aside a{border-left:0;border-bottom:4px solid transparent;padding:8px 14px}
+.row{flex-wrap:wrap;justify-content:space-between}#voice{order:-1;flex:1 0 100%;flex-wrap:wrap}#voice audio{flex:1 0 100%}}
+</style></head>
+<body>
+<aside><button id="tog" aria-expanded="true" aria-controls="side" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Close menu</span></button><h1>Patient Information Confidentiality Policy Review</h1><nav id="side" aria-label="Lesson menu"><ol id="menu"></ol></nav></aside>
+<main>
+<div id="slide"><img id="pic" alt=""></div>
+<section id="done" role="status" hidden><h2 id="dh"></h2><p id="dp"></p><div class="get" id="get"><a href="downloads/FHC-PRV-0047_Privacy_Policy_v2.1.pdf" download>Download the full policy</a><a href="downloads/Fernwood-Privacy-Slide-Deck.pdf" download>Download the slide deck</a></div></section>
+<div id="stage" hidden><iframe id="game" title="Patient Privacy Rounds game" allow="fullscreen"></iframe></div>
+<div class="row"><button id="back">Back</button><div id="voice"><audio id="aud" controls preload="metadata" aria-label="Slide voice-over"></audio><button id="cc" aria-expanded="false" aria-controls="script">Show script</button></div><button id="next">Next</button></div>
+<p id="script" hidden></p>
+</main>
+<script>
+{
+/* EDIT HERE: menu label, slide title, and voice-over script for each slide, in order.
+   Pictures are slides/1.jpg to 6.jpg. Recordings are audio/1.mp3 to 6.mp3. */
+const slides=[
+ ["Welcome", "Title slide: Patient Information Confidentiality Policy Review", "Welcome to the Patient Information Confidentiality Policy Review, part of patient privacy training at Fernwood Health Clinic. Use the menu to move through the slides. At the end, you'll practice what you learned in a short game."],
+ ["Why it matters", "Importance of Maintaining Patient Information Confidentiality", "Every chart, call, and conversation at the front desk belongs to a real person. Last spring's mock audit logged 11 privacy incidents in one quarter. Every one was preventable. By the end of this review, you'll be able to do four things. Decide whether a caller can receive a patient's information, and offer a next step when they can't. Secure unattended patient information in shared spaces, viewing only what you need to route it. Redirect a colleague's overheard patient conversation to a private space. And lock an unattended workstation, and only open records you have a work reason to see."],
+ ["At the clinic", "Discussing Patient Information at the Clinic", "When you're talking about patients at the clinic, move the talk inside. Discuss patients only where others can't overhear: the nurses' station, an exam room, or the staff office. Discussing care with colleagues is part of the job. Doing it near the waiting room is not. If you hear a colleague discussing a patient in a public area, speak up in the moment and suggest a private space. If it keeps happening, tell the Privacy Officer. And in the waiting room, call patients by first name only."],
+ ["Over the phone", "Discussing Patient Information Over the Phone", "Phone calls come in two kinds. First, calls about another person. Remember: family isn't automatic access. Never share or confirm a patient's information unless the patient has a signed authorization on file naming that caller. Being a spouse, parent, or adult child does not give access on its own. Don't confirm that the person is a patient here. Do give the caller a next step: the patient can call us directly, or sign a release at their next visit. There's one exception: a parent or legal guardian of a minor patient, verified in the chart. Send these calls to a nurse. Second, callers who say they are the patient. Two identifiers, every time: full name and date of birth. Ask the caller to say them. Don't read them out for the caller to confirm. If either one doesn't match, don't discuss the record. Offer a call back to the number on file."],
+ ["Record hygiene", "Practicing Good Patient Record Hygiene", "Good record hygiene covers paper and screens. For printed records, read only what you need to route it. Never leave printed patient information where others can see it, and collect your own printing right away. If you find someone else's printing, read only the cover sheet or header. Place it in the locked pickup bin beside the printer, and message the team channel that it's there. Shred printed records you no longer need. Never use the recycling bin. For workstations: step away, lock it. Lock your computer every time you step away, even for a moment. Press Windows plus L. If you see an unlocked workstation with a record open, lock it. Don't close the person's work. Then tell the owner when they return."],
+ ["Takeaways", "Takeaways", "One last rule. If something slips, report it the same day. If you think patient information was shared by mistake, tell the Privacy Officer the same day. Early reports are how we fix problems. You will not be penalized for reporting your own mistake. Next, put these rules to work in the game."]
+];
+const $=i=>document.getElementById(i), last=slides.length;
+$('menu').innerHTML=[...slides.map(s=>s[0]),'Play the game'].map((t,i)=>`<li><a href="#${i<last?'slide-'+(i+1):'game-time'}">${t}</a></li>`).join('');
+const links=[...document.querySelectorAll('#menu a')];
+let at=0,talk=false,moving=false;
+/* The game shows a phone view under 700px wide. On a computer, draw it at 720px and shrink it to fit. */
+function size(){
+  if($('stage').hidden)return;
+  const w=$('stage').clientWidth,h=Math.max(440,Math.min(860,innerHeight-120)),k=innerWidth>560&&w<720?w/720:1;
+  $('stage').style.height=(k<1?Math.min(h,w*.95):h)+'px';
+  const g=$('game').style;g.width=100/k+'%';g.height=100/k+'%';g.transform=k<1?`scale(${k})`:'';
+}
+function go(){
+  at=Math.max(0,links.findIndex(a=>a.hash===location.hash));
+  links.forEach((a,i)=>i===at?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  $('menu').scrollLeft=links[at].offsetLeft-60;
+  const g=at===last,n=at+1,A=$('aud');
+  $('slide').hidden=g;$('stage').hidden=!g;$('voice').style.visibility=g?'hidden':'';
+  $('back').disabled=at===0;$('next').hidden=g;$('next').textContent=n===last?'Play the game':'Next';
+  $('script').hidden=g||!cc;moving=true;
+  if(g){A.removeAttribute('src');A.load();if(!$('game').src)$('game').src='game/index.html';size()}
+  else{$('pic').alt=slides[at][1]+'. The script has the full text.';$('pic').src=`slides/${n}.jpg`;$('script').textContent=slides[at][2];
+    A.src=`audio/${n}.mp3`;if(talk)A.play().catch(()=>{})}
+  setTimeout(()=>moving=false,150);
+  finish();
+}
+/* Once the learner presses play, the voice-over keeps going slide to slide until they pause it. */
+$('aud').onplay=()=>talk=true;
+$('aud').onpause=()=>{if(!moving&&!$('aud').ended)talk=false};
+let cc=false;
+$('cc').onclick=()=>{cc=!cc;$('script').hidden=!cc;$('cc').textContent=cc?'Hide script':'Show script';$('cc').setAttribute('aria-expanded',cc)};
+
+/* The game reports its result here. Four of five right calls unlocks the downloads. */
+let score=null,won=false;
+try{won=localStorage.getItem('lesson-won')==='yes'}catch(e){}
+addEventListener('message',e=>{
+  if(e.source!==$('game').contentWindow||!e.data||e.data.type!=='course')return;
+  if(e.data.event==='completed'){score=+e.data.data.correct||0;if(score>=4){won=true;try{localStorage.setItem('lesson-won','yes')}catch(x){}}finish();$('done').scrollIntoView({block:'start'})}
+  else if(e.data.event==='answer'&&score!==null){score=null;finish()}
+});
+function finish(){
+  $('done').hidden=at!==last||!(won||score!==null);$('get').hidden=!won;
+  $('dh').textContent=score===null||score>=4?'You finished the lesson':`You got ${score} of 5 right`;
+  $('dp').textContent=won?'Keep these for reference.':'Get at least four right to finish the lesson. Choose "Play the day again" to retry.';
+}
+/* Inside Claude, files are saved through Claude. On a normal website these are plain download links. */
+let saver=null;
+try{window.claude?.use?.('downloads').then(d=>saver=d)}catch(e){}
+$('get').onclick=async e=>{const a=e.target.closest('a');if(!a||!saver)return;e.preventDefault();
+  try{const b=await(await fetch(a.getAttribute('href'))).blob();await saver.save({filename:a.getAttribute('href').split('/').pop(),data:b})}catch(x){}};
+new ResizeObserver(size).observe($('stage').parentNode);addEventListener('resize',size);
+
+function menu(shut){
+  document.body.classList.toggle('shut',shut);
+  $('tog').setAttribute('aria-expanded',!shut);$('tog').setAttribute('aria-label',shut?'Open menu':'Close menu');
+  try{localStorage.setItem('lesson-menu',shut?'shut':'open')}catch(e){}
+}
+$('back').onclick=()=>location.hash=links[at-1].hash;
+$('next').onclick=()=>location.hash=links[at+1].hash;
+$('tog').onclick=()=>menu(!document.body.classList.contains('shut'));
+try{menu(localStorage.getItem('lesson-menu')==='shut')}catch(e){}
+addEventListener('hashchange',go);go();
+}
+</script>
+</body></html>
