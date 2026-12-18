@@ -556,7 +556,6 @@ DETAILS["patient-information-confidentiality-policy-review"] = {
   tryIt: "top",
   tryTop: true, // Try It button sits in the first screen, under the skills line
   storyboard: "storyboard",
-  slides: "slides",
   body: [
     ["h2", "Summary"],
     ["p", "I turned an 11-page patient privacy policy into a 7-minute game that staff can play in their browser."],
@@ -642,20 +641,11 @@ DETAILS["patient-information-confidentiality-policy-review"] = {
 attach("patient-information-confidentiality-policy-review", "2. Realistic Choices", "right", F("Priya, front desk phones, Call 1 of 5: Elijah, got a minute? Line 2 is a man named Daniel asking for his mom Ruth's blood work results, with no signed release on file. Three answers: share them, don't confirm she's a patient and say Ruth can call or sign a release, or say you can't say and hang up.", "Call 1: three answers a reasonable person might pick.", "images/fernwood/call.jpg"));
 attach("patient-information-confidentiality-policy-review", "5. The end-of-day newsletter", "right", F("End-of-day internal newsletter headlined The floor held today: 4 of 5 right calls, a Play the day again button, and each call listed with a check or cross and your call. Call 5 is marked wrong, with the right call, lock it with Windows + L, shown beneath.", "The end-of-day newsletter recaps every call.", "images/fernwood/newsletter.jpg"));
 attach("patient-information-confidentiality-policy-review", "Built for an LMS", "left", F("Patient Privacy Rounds title screen: the goal to keep patient information safe on the floor, four rules about the five calls and getting at least four right, an optional name box filled in with Elijah Browne and a note that a learning system fills it in, and a Let's start button.", "The learner inputs their name, and it’s tracked through the LMS.", "images/fernwood/title.jpg"));
-// Storyboard and slide deck: their own sections after the Summary; the buttons jump here.
+// Storyboard: its own section after the Summary; the "Storyboard" button jumps here.
 figAfter("patient-information-confidentiality-policy-review", "Summary", ["h2", "Storyboard"]);
 figAfter("patient-information-confidentiality-policy-review", "Storyboard", ["carousel", "Storyboard",
   Array.from({ length: 6 }, (_, i) => ({ src: `images/fernwood/storyboard/${i + 1}.jpg`, alt: `Storyboard page ${i + 1} of 6` })),
   { id: "storyboard", wide: true }]);
-figAfter("patient-information-confidentiality-policy-review", "Storyboard", ["h2", "Slide Deck"]);
-figAfter("patient-information-confidentiality-policy-review", "Slide Deck", ["carousel", "Slide deck", [
-  { src: "images/fernwood/deck/1.jpg", alt: "Title slide: Patient Information Confidentiality Policy Review, Fernwood Health Clinic Patient Privacy Training, white text on dark green beside a pattern of ferns" },
-  { src: "images/fernwood/deck/2.jpg", alt: "Slide: Importance of Maintaining Patient Information Confidentiality. Last spring's mock audit logged 11 preventable privacy incidents in one quarter, followed by four learning objectives, beside a photo of a nurse talking with colleagues in a clinic hallway" },
-  { src: "images/fernwood/deck/3.jpg", alt: "Slide: Discussing Patient Information at the Clinic. Move the talk inside: discuss patients only where others can't overhear, speak up and suggest a private space, tell the Privacy Officer if it keeps happening, and call patients by first name only. Photo of two nurses looking at a tablet" },
-  { src: "images/fernwood/deck/4.jpg", alt: "Slide: Discussing Patient Information Over the Phone. Calls about another person: family isn't automatic access. Verifying a patient on the phone: two identifiers, every time, full name and date of birth, said by the caller" },
-  { src: "images/fernwood/deck/5.jpg", alt: "Slide: Practicing Good Patient Record Hygiene. Printed records: read only what you need to route it, use the locked pickup bin, shred, never recycle. Workstations: step away, lock it with Windows + L, and tell the owner when they return" },
-  { src: "images/fernwood/deck/6.jpg", alt: "Slide: Takeaways. If something slips, report it the same day: tell the Privacy Officer, early reports are how we fix problems, and you will not be penalized for reporting your own mistake. Photo of two clinicians talking in a hallway" },
-], { id: "slides", wide: true }]);
 
 // Images beside the text on desktop; they stack under the text on phones.
 attach("sending-a-professional-email", "Summary", "right", F("Page from the original classroom handout titled Anatomy of an Email: a real email with red boxes labeling the subject, sender and recipients, greeting, body, sign off, signature and attachments", "Where it started: the original four-page classroom handout.", "images/email/original-handout.jpg"));
