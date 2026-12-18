@@ -49,7 +49,7 @@ export const SKILLS = [
   ]},
   { stage: "Design", items: [
     { t: "Curriculum design", d: "Planning the goals, sequence and content of a course.", projects: ["smartphone-content-creation", "designing-with-gemini-notebook"] },
-    { t: "Scenario-based learning", open: true, d: "Teaching through realistic, branching situations.", projects: ["turning-shoppers-into-cardholders", "patient-information-confidentiality-policy-review", "sending-a-professional-email", "smartphone-content-creation"] },
+    { t: "Scenario-based learning", d: "Teaching through realistic, branching situations.", projects: ["turning-shoppers-into-cardholders", "patient-information-confidentiality-policy-review", "sending-a-professional-email", "smartphone-content-creation"] },
     { t: "Assessment design", d: "Writing quizzes, knowledge checks and rubrics.", projects: ["sending-a-professional-email", "smartphone-content-creation"] },
     { t: "Onboarding programs", d: "Getting new hires or customers up to speed." },
     { t: "Storyboarding and scripting", d: "Planning screens, visuals and narration.", projects: ["turning-shoppers-into-cardholders", "patient-information-confidentiality-policy-review", "sending-a-professional-email"] },
