@@ -26,13 +26,14 @@ main{padding:clamp(16px,2.6vw,36px);max-width:1240px;width:100%;margin-inline:au
 #script{margin:16px 0 0;max-width:75ch;font-size:17px}
 .row{display:flex;align-items:center;gap:14px;margin-top:16px}
 #voice{flex:1;display:flex;gap:12px;align-items:center}#voice button{flex:none;padding:0 16px;background:transparent;color:var(--green);border-color:transparent}#voice audio{flex:1;width:100%;display:block}
+#tip{flex:0 1 auto;margin:0;padding:10px 16px;font-size:15px;line-height:1.4;background:var(--slot);border-left:4px solid var(--amber);border-radius:10px}
 button{font:700 16px "Atkinson Hyperlegible","Segoe UI",sans-serif;min-height:46px;padding:0 24px;border-radius:10px;border:2px solid #1F6B5C;background:#1F6B5C;color:#fff;cursor:pointer}
 #back{background:transparent;color:var(--green);border-color:var(--green)}button:disabled{opacity:.4;cursor:default}
 #tog{display:flex;align-items:center;gap:12px;background:transparent;border-color:transparent;color:#fff;padding:0 12px;margin:0 0 14px 8px}
 #tog:hover{background:#1a5146}#tog svg{width:24px;height:24px;flex:none}
 body.shut{grid-template-columns:68px minmax(0,1fr)}.shut aside h1,.shut aside nav,.shut #tog span{display:none}
 @media(max-width:820px){#tog{margin:0 0 8px 4px}.shut aside{padding-bottom:6px}body{display:block}aside{padding:14px 0 0}aside h1{font-size:17px;padding:0 16px 10px}ol{display:flex;overflow-x:auto}aside li{flex:none}aside a{border-left:0;border-bottom:4px solid transparent;padding:8px 14px}
-.row{flex-wrap:wrap;justify-content:space-between}#voice{order:-1;flex:1 0 100%;flex-wrap:wrap}#voice audio{flex:1 0 100%}}
+.row{flex-wrap:wrap;justify-content:space-between}#tip{flex:1}#voice{order:-1;flex:1 0 100%;flex-wrap:wrap}#voice audio{flex:1 0 100%}}
 </style></head>
 <body>
 <aside><button id="tog" aria-expanded="true" aria-controls="side" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Close menu</span></button><h1>Patient Information Confidentiality Policy Review</h1><nav id="side" aria-label="Lesson menu"><ol id="menu"></ol></nav></aside>
@@ -40,7 +41,7 @@ body.shut{grid-template-columns:68px minmax(0,1fr)}.shut aside h1,.shut aside na
 <div id="slide"><img id="pic" alt=""></div>
 <section id="done" role="status" hidden><h2 id="dh"></h2><p id="dp"></p><div class="get" id="get"><a href="downloads/FHC-PRV-0047_Privacy_Policy_v2.1.pdf" download>Download the full policy</a><a href="downloads/Fernwood-Privacy-Slide-Deck.pdf" download>Download the slide deck</a></div></section>
 <div id="stage" hidden><iframe id="game" title="Patient Privacy Rounds game" allow="fullscreen"></iframe></div>
-<div class="row"><button id="back">Back</button><div id="voice"><audio id="aud" controls preload="metadata" aria-label="Slide voice-over"></audio><button id="cc" aria-expanded="false" aria-controls="script">Show script</button></div><button id="next">Next</button></div>
+<div class="row"><button id="back">Back</button><p id="tip" hidden><b>Need a refresher?</b> Go back to any slide. Your game will be right where you left it.</p><div id="voice"><audio id="aud" controls preload="metadata" aria-label="Slide voice-over"></audio><button id="cc" aria-expanded="false" aria-controls="script">Show script</button></div><button id="next">Next</button></div>
 <p id="script" hidden></p>
 </main>
 <script>
@@ -71,7 +72,7 @@ function go(){
   links.forEach((a,i)=>i===at?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   $('menu').scrollLeft=links[at].offsetLeft-60;
   const g=at===last,n=at+1,A=$('aud');
-  $('slide').hidden=g;$('stage').hidden=!g;$('voice').style.visibility=g?'hidden':'';
+  $('slide').hidden=g;$('stage').hidden=!g;$('voice').hidden=g;$('tip').hidden=!g;
   $('back').disabled=at===0;$('next').hidden=g;$('next').textContent=n===last?'Play the game':'Next';
   $('script').hidden=g||!cc;moving=true;
   if(g){A.removeAttribute('src');A.load();if(!$('game').src)$('game').src='game/index.html';size()}
