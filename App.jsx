@@ -135,7 +135,7 @@ function Card({ p, big }) {
 /* ---------- pages ---------- */
 function Home() {
   const [n, caret] = useTyping();
-  const sel = ["turning-shoppers-into-cardholders", "patient-information-confidentiality-policy-review", "smartphone-content-creation"].map((s) => PROJECTS.find((p) => p.slug === s));
+  const sel = ["oakferry-emerging-talent-program", "turning-shoppers-into-cardholders", "patient-information-confidentiality-policy-review", "smartphone-content-creation"].map((s) => PROJECTS.find((p) => p.slug === s));
   return (
     <div className="home">
       <DotGrid />
@@ -161,7 +161,7 @@ function Home() {
       </section>
       <section className="wrap sec">
         <h2>Selected work</h2>
-        <div className="grid">{sel.map((p) => <Card key={p.title} p={{ ...p, blurb: undefined, skills: undefined }} />)}</div>
+        <div className="grid four">{sel.map((p) => <Card key={p.title} p={{ ...p, blurb: undefined, skills: undefined }} />)}</div>
         <p className="center"><Btn href="/project-page/" ghost>View Projects</Btn></p>
       </section>
     </div>
@@ -799,6 +799,9 @@ input:focus,textarea:focus{outline:0;border-color:var(--accent)}
 .sk-next h4{font-size:1rem;margin:0 0 .3rem}
 @media(max-width:900px){.sk-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.sk-cols{grid-template-columns:1fr}}
+.grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:1000px){.grid.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grid.four{grid-template-columns:1fr}}
 .gap{margin-top:4rem}
 .vid{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}
 .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
