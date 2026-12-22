@@ -15,6 +15,7 @@ export const IMG = {
   taskMonsters: "images/task-monsters/cover.jpg",
   smartphone: "images/smartphone/cover.jpg",
   fernwood: "images/fernwood/call.jpg",
+  oakferry: "images/oakferry/cover.jpg",
 };
 
 // Home page short intro.
@@ -84,6 +85,7 @@ const P = SITE + "/project-page/";
 
 // Project page cards. `slug` => built-in detail page; `ext` => opens original site page.
 export const PROJECTS = [
+  { title: "Oakferry Emerging Talent Program", slug: "oakferry-emerging-talent-program", img: IMG.oakferry, skills: ["Onboarding Design", "Performance Support", "Microlearning", "AI Simulation Design", "Video Production", "Storyboarding", "Character Design", "AI-Assisted Design"], tools: ["Camtasia", "Claude", "Devlin.ai"], blurb: "An interactive town map that guides new grads through their first 90 days on the job, with videos, an AI practice conversation, sample documents and checklists.", imgPos: "left top", cta: "Read More" },
   { title: "Turning Shoppers into Cardholders", slug: "turning-shoppers-into-cardholders", img: IMG.shoppers, skills: ["Scenario-Based Learning", "AI Simulation Design", "Feedback Design", "Storyboarding", "Accessibility"], tools: ["Articulate Storyline 360", "Devlin.ai", "Gemini Notebook", "Canva", "JavaScript"], blurb: "I designed and developed an AI-powered sales simulation in Articulate Storyline using Devlin.ai to help retail associates practice realistic customer conversations. The experience moves beyond scripted responses by allowing learners to interact directly with an AI customer, assess the customer’s needs, respond to objections, and determine when to continue or back down from the sale.", cta: "Read More" },
   { title: "Patient Information Confidentiality Policy Review Game", slug: "patient-information-confidentiality-policy-review", img: IMG.fernwood, skills: ["Scenario-Based Learning", "Action Mapping", "Gamification", "Feedback Design", "Storyboarding"], tools: ["Claude Code", "JavaScript", "Canva", "SCORM"], cta: "Read More" },
   { title: "Sending a Professional Email", slug: "sending-a-professional-email", img: IMG.email, skills: ["Scenario-Based Learning", "Assessment Design", "Accessibility", "Video Production", "Storyboarding"], tools: ["Articulate Storyline 360", "Canva", "DaVinci Resolve"], cta: "Read More" },
@@ -263,6 +265,7 @@ export const DETAILS = {
 
 // "At a glance" box at the top of each case study, for reviewers who only skim.
 export const GLANCE = {
+  "oakferry-emerging-talent-program": { Audience: "18-year-olds starting their first job at Oakferry, a fictional store", Deliverable: "An interactive town map with videos, an AI practice conversation, sample documents and checklists", Tools: "Camtasia, Claude, devlin.ai", Timeline: "2 days" },
   "turning-shoppers-into-cardholders": { Audience: "Retail associates at a department store (fictional BroadLane brief)", Tools: "Articulate Storyline 360, Devlin.ai, Gemini Notebook, Canva", Timeline: "Approx. 8 hours", Deliverable: "Storyline course with an embedded AI customer simulation" },
   "patient-information-confidentiality-policy-review": { Audience: "Front-desk and clinical staff at a health clinic (fictional Fernwood)", Tools: "Claude Code, HTML5, JavaScript, Canva", Timeline: "Approx. 7 hours, plus a second round for the player", Deliverable: "HTML5 eLearning module with narrated slides and a browser game, plus a SCORM package for the game" },
   "sending-a-professional-email": { Audience: "New workers (originally 10th-grade students)", Tools: "Articulate Storyline 360, Canva, DaVinci Resolve", Timeline: "Approx. 2 days", Deliverable: "Self-paced Storyline course with a captioned video and scenario-based questions" },
@@ -288,6 +291,7 @@ export const MOVED = {
 // Alt text, checked against the images (Nov 2026).
 export const ALT = {
   home: "Portrait of Elijah Browne",
+  "oakferry-emerging-talent-program": "Illustrated town map with a red trail filled in through the first three stops: Start here, First day and Two weeks.",
   "turning-shoppers-into-cardholders": "Title slide reading BroadLane: Turning Shoppers into Cardholders, beside a photo of a cashier bagging items at a checkout",
   "sending-a-professional-email": "Title slide reading Sending a Professional Email, beside an illustration of a desktop computer with a keyboard and mouse",
   "designing-with-gemini-notebook": "Gemini Notebook titled Understanding Reception Theory, with sources, a chat explaining a flashcard answer, and a Communication Flashcards panel",
@@ -547,6 +551,112 @@ figAfter("task-monsters", "User Interaction Model", ["carousel", "Task Monsters 
   F("Task Monsters battle screen for the task Write the case study!, showing a pixel-art ghost at 328 of 400 HP, a 06:50 timer, and Round 1 of 4 marked Focus", "Focus round: the monster loses health as you work.", "images/task-monsters/focus.jpg"),
   F("Task Monsters battle screen during a break, with a blue background, the ghost at 300 of 400 HP, a 04:58 timer, and Round 2 of 4 marked Break", "Break round: the background changes color to signal the switch.", "images/task-monsters/break.jpg"),
 ], { auto: true }]);
+
+DETAILS["oakferry-emerging-talent-program"] = {
+  title: "Oakferry Emerging Talent Program: A 90-Day Guide for New Grads",
+  desc: "An interactive onboarding guide for 18-year-olds starting their first job, with Camtasia videos, AI feedback practice and checklists. By Elijah Browne.", // search and link-preview description
+  embed: ["Oakferry Emerging Talent Program (interactive town map)", "oakferry-course-cecc3efa0377/index.html", { link: "Try it in a new tab", allow: "fullscreen; microphone; autoplay" }],
+  body: [
+    ["h2", "Summary"],
+    ["p", "I teach high school students, and many of them are starting their first jobs. I built this guide around the things I’ve watched them get stuck on: pay stubs, new hire forms, professional emails and feedback."],
+    ["p", "The guide is a walk across town. It starts at graduation and makes five stops, ending in the manager’s office on day 90. New hires can open it whenever they need it, so the help is there on day 90 as well as on day one."],
+    ["h2", "The Challenge"],
+    ["p", "My students have told me about their job training. They didn’t understand all the forms they had to fill out, and they checked out while someone explained them."],
+    ["p", "In class, I see the other half of the problem. Students mix up gross and net pay. Giving a professional email the right tone takes practice, which is why that lesson has been a staple in my class. Accepting and receiving feedback is hard for them too."],
+    ["p", "Standard training covers a lot of this in one sitting, often before a new hire has any use for it. I wanted something they could come back to."],
+    ["h2", "Designing the Experience"],
+    ["p", "The idea started with “New hire guide,” an interactive map I found online by Tammy Taabassum. I saw a way to flip standard training into something learners can explore and come back to. I chose the stops and what learners do at each one, then worked with Claude to redesign and build the map for 18-year-olds in their first job."],
+    ["h3", "Five stops, 90 days"],
+    ["p", "Each stop matches a point in a new hire’s first 90 days and the question they’re likely to have then."],
+    ["table", ["Stop", "Place", "What the learner does"], [
+      ["**Start here**", "Home", "Watches a video on what to bring and practices a professional email"],
+      ["**First day**", "Oakferry store", "Works through a checklist of forms and introductions"],
+      ["**Two weeks**", "The bank", "Reads a pay stub and budgets a paycheck"],
+      ["**30 days**", "Coffee shop", "Practices a feedback conversation with their manager"],
+      ["**Day 90**", "Manager’s office", "Reflects, sets goals and gets ready for a review"],
+    ]],
+    ["side", "right", F("The town map with the 'Before you start' checklist open. Identification and Social Security card are checked off, and banking information is not.", "Checking off an item moves the learner along the trail.", "images/oakferry/map-checklist.jpg"), [
+      ["p", "A red trail fills in as learners finish tasks, and their progress is saved in their browser."],
+    ]],
+    ["h3", "Feedback practice with an AI manager"],
+    ["p", "Reading about feedback doesn’t prepare you for hearing it. At the 30-day stop, learners talk with Anna Kirkpatrick, Jesse’s manager, in an AI conversation built with devlin.ai. They can stumble and try again before the real one."],
+    ["h3", "Documents that look like the real thing"],
+    ["p", "The map includes ten sample documents, including an offer letter, pay stubs, an emergency contact form and a self-evaluation. New hires can see what each one looks like before they’re handed their own."],
+    ["h2", "Design Choices"],
+    ["dl", [
+      ["Help when it’s needed.", "Each stop answers a question new hires are likely to have at that moment. Pay stub help sits at the two-week stop because that’s when the first paycheck raises questions. Feedback practice sits at 30 days, right before a check-in with a manager."],
+      ["Explain the why.", "My students checked out when someone walked them through forms without making them make sense. The guide says what each form or document is for, so a W-4 is more than another page to sign."],
+      ["One format per job.", "Video explains, conversation builds a skill, documents give a reference and checklists keep track. Each stop uses only what it needs. The first day has no video at all, because a new hire is busy enough and a checklist does the job."],
+      ["One story to follow.", "Jesse and Anna carry the learner from the videos into the feedback conversation. Anna explains the pay stub at two weeks, then sits down with Jesse at 30 days. Learners get to see someone else be new before they have to be."],
+    ]],
+    ["side", "right", F("Paycheck tool splitting $1,197.69 into $598.85 for needs, $359.31 for wants and $239.54 for savings.", "Learners enter a paycheck and see it split 50/30/20.", "images/oakferry/split-your-paycheck.jpg"), [
+      ["dl", [
+        ["Practice with no stakes.", "Learners can try a paycheck split or a hard conversation without a grade or a boss watching. They can enter any paycheck amount and see what changes."],
+      ]],
+    ]],
+    ["dl", [
+      ["Short pieces.", "My students tune out long training, so everything is broken into small parts they can finish and leave. Both videos run under two minutes, and most checklists are only a few items long."],
+      ["Freedom to move around.", "Every stop is open from the start. Someone who’s confused about a paycheck can go straight to the bank without finishing the stops before it."],
+      ["Progress you can see.", "The red trail grows with each finished task. It turns a list of paperwork into something that feels like getting somewhere, and learners can pick up where they left off."],
+      ["A little humor.", "Starting a job is stressful, so the guide doesn’t take itself too seriously. Try to download one of the sample documents and it reminds you that Oakferry isn’t real."],
+    ]],
+    ["h2", "The Camtasia Videos"],
+    ["p", "Both videos follow Jesse, who just graduated and has never had a job. Each one runs under two minutes and pauses for at least one quiz question, so learners can’t just let it play."],
+    ["h3", "Jesse and Anna"],
+    ["p", "I started in Lottie, where I designed Jesse and Anna as vectors in the Corporate Memphis style: simple shapes, flat colors and long limbs. It’s a look people already know from workplace apps and company graphics, so it fits an onboarding video. Their purple and teal skin is unrealistic on purpose, so neither character stands in for a real group of people."],
+    ["p", "I didn’t want AI-generated images, because their style can shift from one picture to the next. With vectors, Jesse is the same Jesse in every scene. Once the designs were done, I handed them to Claude to animate as a set of short clips, such as pointing, nodding, talking and looking surprised."],
+    ["p", "That gave me a small library to work from in Camtasia. I could match a clip to each line of the voiceover."],
+    ["h3", "Video 1: What to bring on your first day"],
+    ["carousel", "Storyboard: what to bring on your first day", [
+      { src: "images/oakferry/storyboard-before-you-start/01.jpg", alt: "Storyboard slide. Scene 1, Meet Jesse. Jesse waves, then an acceptance letter from Oakferry appears.", cap: "Storyboard: what to bring on your first day." },
+      { src: "images/oakferry/storyboard-before-you-start/02.jpg", alt: "Storyboard slide. Scene 2, The Issue. Jesse thinks with a hand on their chin.", cap: "Storyboard: what to bring on your first day." },
+      { src: "images/oakferry/storyboard-before-you-start/03.jpg", alt: "Storyboard slide. Scene 3, The Question. Jesse shrugs, then the title First Day Checklist appears.", cap: "Storyboard: what to bring on your first day." },
+      { src: "images/oakferry/storyboard-before-you-start/04.jpg", alt: "Storyboard slide. Scene 4, ID for the I-9. A photo ID, a passport and a Social Security card, ending on Original Documents Only.", cap: "Storyboard: what to bring on your first day." },
+      { src: "images/oakferry/storyboard-before-you-start/05.jpg", alt: "Storyboard slide. Scene 5, Quiz Setup. Jesse thinks while the question is asked.", cap: "Storyboard: what to bring on your first day." },
+      { src: "images/oakferry/storyboard-before-you-start/06.jpg", alt: "Storyboard slide. Knowledge check asking which documents Jesse can bring to complete the I-9.", cap: "Storyboard: what to bring on your first day." },
+      { src: "images/oakferry/storyboard-before-you-start/07.jpg", alt: "Storyboard slide. Scene 6, Social Security Number. Jesse points to a sample card, then stands beside a blank W-4.", cap: "Storyboard: what to bring on your first day." },
+      { src: "images/oakferry/storyboard-before-you-start/08.jpg", alt: "Storyboard slide. Scene 7, Bank Information. A sample check with its routing and account numbers labeled.", cap: "Storyboard: what to bring on your first day." },
+      { src: "images/oakferry/storyboard-before-you-start/09.jpg", alt: "Storyboard slide. Scene 8, Ready. The finished checklist with all three items, then Jesse cheers.", cap: "Storyboard: what to bring on your first day." },
+      { src: "images/oakferry/storyboard-before-you-start/10.jpg", alt: "Storyboard slide. Scene 9, But Wait. Jesse shrugs, then learners are sent to the email lesson.", cap: "Storyboard: what to bring on your first day." },
+    ], { id: "storyboard", wide: true }],
+    ["p", "Jesse gets ready for day one with three things: ID, a Social Security number and bank information. My students told me they didn’t understand the forms they were handed, so the video connects each item to the reason it’s needed:"],
+    ["ul", [
+      "**ID** is for the I-9, which shows who you are and that you’re allowed to work in the United States.",
+      "**A Social Security number** is for the W-4, which tells your employer how much federal income tax to take out.",
+      "**Bank information** is for direct deposit, and one missing digit can keep your pay from arriving.",
+    ]],
+    ["p", "A checklist builds on screen as Jesse goes, so learners finish with the full list in front of them. Partway through, they choose which set of documents would work for the I-9. A wrong answer takes them back to the part that explains it. The video ends by sending them to the next task at that stop, writing a professional email."],
+    ["h3", "Video 2: Reading your first pay stub"],
+    ["carousel", "Storyboard: reading your first pay stub", [
+      { src: "images/oakferry/storyboard-pay-stub/01.jpg", alt: "Storyboard slide. Scene 1, Payday. Jesse cheers with a phone in the air.", cap: "Storyboard: reading your first pay stub." },
+      { src: "images/oakferry/storyboard-pay-stub/02.jpg", alt: "Storyboard slide. Scene 2, The Surprise. Jesse looks worried beside a bank alert for $1,197.69.", cap: "Storyboard: reading your first pay stub." },
+      { src: "images/oakferry/storyboard-pay-stub/03.jpg", alt: "Storyboard slide. Scene 3, Ask Anna. Jesse talks with their manager, Anna.", cap: "Storyboard: reading your first pay stub." },
+      { src: "images/oakferry/storyboard-pay-stub/04.jpg", alt: "Storyboard slide. Scene 4, Three Parts of a Pay Stub. Gross pay, deductions and net pay are highlighted in turn.", cap: "Storyboard: reading your first pay stub." },
+      { src: "images/oakferry/storyboard-pay-stub/05.jpg", alt: "Storyboard slide. Scene 5, Quiz 1 Setup. The pay stub stays on screen.", cap: "Storyboard: reading your first pay stub." },
+      { src: "images/oakferry/storyboard-pay-stub/06.jpg", alt: "Storyboard slide. Knowledge check asking which number landed in Jesse’s bank account.", cap: "Storyboard: reading your first pay stub." },
+      { src: "images/oakferry/storyboard-pay-stub/07.jpg", alt: "Storyboard slide. Scene 6, The Answer. Net pay of $1,197.69 is highlighted.", cap: "Storyboard: reading your first pay stub." },
+      { src: "images/oakferry/storyboard-pay-stub/08.jpg", alt: "Storyboard slide. Scene 7, Deductions. The deductions are highlighted, then a blank W-4 sits between Jesse and Anna.", cap: "Storyboard: reading your first pay stub." },
+      { src: "images/oakferry/storyboard-pay-stub/09.jpg", alt: "Storyboard slide. Scene 8, 50/30/20. Three jars labeled Needs 50%, Wants 30% and Savings 20%.", cap: "Storyboard: reading your first pay stub." },
+      { src: "images/oakferry/storyboard-pay-stub/10.jpg", alt: "Storyboard slide. Scene 9, Quiz 2 Setup. The pay stub returns with net pay highlighted.", cap: "Storyboard: reading your first pay stub." },
+      { src: "images/oakferry/storyboard-pay-stub/11.jpg", alt: "Storyboard slide. Knowledge check asking how much of the check Jesse should save.", cap: "Storyboard: reading your first pay stub." },
+      { src: "images/oakferry/storyboard-pay-stub/12.jpg", alt: "Storyboard slide. Scene 10, The Answer. The pay stub, then Jesse thinking about a budget.", cap: "Storyboard: reading your first pay stub." },
+      { src: "images/oakferry/storyboard-pay-stub/13.jpg", alt: "Storyboard slide. Scene 11, The Payroll Portal. A phone shows 20% going to savings and 80% to checking.", cap: "Storyboard: reading your first pay stub." },
+      { src: "images/oakferry/storyboard-pay-stub/14.jpg", alt: "Storyboard slide. Scene 12, Wrap. Jesse points to the pay stub, then cheers.", cap: "Storyboard: reading your first pay stub." },
+    ], { id: "storyboard-2", wide: true }],
+    ["p", "This one starts with a surprise. Jesse earned $1,440, but only $1,197.69 landed in the bank. I opened with that moment because it’s where gross and net pay stop being vocabulary words and start to matter."],
+    ["side", "right", F("Camtasia project with Jesse beside a payroll app on a phone. The timeline has quiz markers named Net Pay and 50/30/20.", "Behind the scenes: the pay stub video in Camtasia, with quiz questions marked on the timeline.", "images/oakferry/camtasia-pay-stub.jpg"), [
+      ["p", "Jesse asks their manager, Anna, and learns that it’s not a mistake. The video then walks through the pay stub one part at a time. Gross pay, deductions and net pay each turn gold as they’re named, so learners always know where to look."],
+      ["p", "Next, three jars introduce the 50/30/20 rule for needs, wants and savings. Learners answer two questions along the way: which number landed in Jesse’s account, and about how much of it to save. Both use the numbers from Jesse’s pay stub, so learners practice on the example they just saw."],
+    ]],
+    ["h2", "Reflection"],
+    ["p", "My students shaped this project more than any tool did. Knowing where they get stuck told me what each stop had to do, and that made it easier to choose between a video, a conversation and a checklist."],
+    ["p", "I also want to add captions to the Camtasia videos. The free version of Camtasia doesn’t let me do that, so they’re still on my list."],
+    ["h2", "Credit"],
+    ["p", "Adapted from “New hire guide” by [Tammy Taabassum](https://taamannae.dev/) on Claude Explore."],
+  ],
+};
+attach("oakferry-emerging-talent-program", "Feedback practice with an AI manager", "left", F("Chat window where Anna thanks Jesse for coming in and says she has notes on the first 30 days, with a box to type a response.", "Anna starts the 30-day feedback conversation.", "images/oakferry/anna-feedback-chat.jpg"));
+attach("oakferry-emerging-talent-program", "Jesse and Anna", "left", F("Character sheet showing Jesse surprised, sad, pointing and nodding, and Anna idle, talking, happy and pointing.", "Jesse and Anna, with some of the animated clips used in the videos.", "images/oakferry/jesse-and-anna.jpg"));
 
 DETAILS["patient-information-confidentiality-policy-review"] = {
   title: "Patient Information Confidentiality Policy Review Game",

@@ -13,10 +13,13 @@ function Img({ src, className, alt, ...r }) {
   return ok ? <img src={src} className={className} alt={alt} onError={() => setOk(false)} {...r} />
     : <div className={(className || "") + " ph"} role="img" aria-label={alt} />;
 }
+// Text with [links](url) and **bold**.
 const Rich = ({ text }) =>
-  text.split(/(\[[^\]]+\]\([^)]+\))/g).map((s, i) => {
+  text.split(/(\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*)/g).map((s, i) => {
     const m = s.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
-    return m ? <a key={i} href={m[2]} target="_blank" rel="noreferrer">{m[1]}</a> : s;
+    if (m) return <a key={i} href={m[2]} target="_blank" rel="noreferrer">{m[1]}</a>;
+    const b = s.match(/^\*\*([^*]+)\*\*$/);
+    return b ? <strong key={i}>{b[1]}</strong> : s;
   });
 const Btn = ({ href, children, ghost, onClick }) => {
   const ext = /^https?:|^mailto:/.test(href);
@@ -118,7 +121,7 @@ function Card({ p, big }) {
   const href = p.slug ? `/project-page/${p.slug}/` : p.ext;
   return (
     <article className={"card" + (big ? " big" : "")}>
-      {p.img ? <Img src={p.img} alt={ALT[p.slug || p.title] || `Cover image for ${p.title}`} loading="lazy" /> : <div className="ph" aria-hidden="true" />}
+      {p.img ? <Img src={p.img} alt={ALT[p.slug || p.title] || `Cover image for ${p.title}`} loading="lazy" style={{ objectPosition: p.imgPos }} /> : <div className="ph" aria-hidden="true" />}
       <div className="card-b">
         <h3>{p.title}</h3>
         {p.skills && <p className="skills">{p.skills}</p>}
@@ -368,11 +371,11 @@ function Carousel({ label, slides, auto, id, wide }) {
   );
 }
 function Block({ b }) {
-  const [t, v, w, x] = b;
+  const [t, v, w, x, y] = b;
   if (t === "h2") return <h2>{v}</h2>;
   if (t === "h3") return <h3>{v}</h3>;
   if (t === "h4") return <h4>{v}</h4>;
-  if (t === "ul") return <ul>{v.map((s) => <li key={s}>{s}</li>)}</ul>;
+  if (t === "ul") return <ul>{v.map((s) => <li key={s}>{typeof s === "string" ? <Rich text={s} /> : s}</li>)}</ul>;
   if (t === "ol") return <ol>{v.map((s) => <li key={s}>{s}</li>)}</ol>;
   if (t === "quote") return <blockquote className="quote">{v}{w && <footer><Rich text={w} /></footer>}</blockquote>;
   // Text with a boxed list beside it: ["aside", blocks, box heading, list items]
@@ -388,15 +391,15 @@ function Block({ b }) {
   if (t === "table") return (
     <div className="tblwrap"><table>
       <thead><tr>{v.map((h) => <th key={h} scope="col">{h}</th>)}</tr></thead>
-      <tbody>{w.map((r) => <tr key={r[0]}>{r.map((c, i) => <td key={i}>{c}</td>)}</tr>)}</tbody>
+      <tbody>{w.map((r) => <tr key={r[0]}>{r.map((c, i) => <td key={i}>{typeof c === "string" ? <Rich text={c} /> : c}</td>)}</tr>)}</tbody>
     </table></div>
   );
   if (t === "fig") return <Fig f={v} />;
   if (t === "carousel") return <Carousel label={v} slides={w} {...(x || {})} />;
   if (t === "embed") return (
     <div className="embed" id={x}>
-      <iframe src={w} title={v} loading="lazy" allow="fullscreen" allowFullScreen />
-      <a href={w} target="_blank" rel="noreferrer">Open in a new tab</a>
+      <iframe src={w} title={v} loading="lazy" allow={y?.allow || "fullscreen"} allowFullScreen />
+      <a href={w} target="_blank" rel="noreferrer">{y?.link || "Open in a new tab"}</a>
     </div>
   );
   if (t === "figs") return <div className="figs">{v.map((f, i) => <Fig key={i} f={f} />)}</div>;
@@ -497,7 +500,7 @@ function Detail({ slug }) {
     <div className="top">
       <article className="wrap detail sec" onClick={newTab} onAuxClick={newTab}>
         <h1 className="pg">{d.title}</h1>
-        <p className="lead">{d.sub}</p>
+        {d.sub && <p className="lead">{d.sub}</p>}
         <p className="skills">{d.skills}</p>
         {d.tryTop && tryIt && <div className="btn-row">{tryIt}</div>}
         {GLANCE[slug] && (
@@ -520,8 +523,8 @@ function Detail({ slug }) {
             </nav>
             {d.sections.map((s) => <Section key={s.id} s={s} />)}
           </>
-        ) : d.embed ? <Block b={["embed", d.embed[0], d.embed[1], "demo"]} />
-          : d.img ? <Img className="dhero" src={d.img} alt={alt} /> : <div className="dhero ph" role="img" aria-label={alt}><span>Image placeholder</span></div>}
+        ) : d.embed ? <Block b={["embed", d.embed[0], d.embed[1], "demo", d.embed[2]]} />
+          : d.img ? <Img className="dhero" src={d.img} alt={alt} /> : null}
         {!d.embed && tryIt && <div className="btn-row">{tryIt}{storyboardBtn}</div>}
         {d.body && <div className="dbody">{d.body.map((b, i) => <Block key={i} b={b} />)}</div>}
         {tryIt && <div className="btn-row">{tryIt}{storyboardBtn}</div>}

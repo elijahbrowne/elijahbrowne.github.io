@@ -51,8 +51,10 @@ for slug, img, skills in re.findall(r'\{ title: "[^"]+", slug: "([^"]+)", img: I
     start = re.search(rf'(^  "{re.escape(slug)}": \{{$|^DETAILS\["{re.escape(slug)}"\] = \{{$)', content, re.M).end()
     block = content[start:start + 1500]
     title = re.search(r'^\s+title: "((?:[^"\\]|\\.)*)"', block, re.M).group(1)
-    sub = re.search(r'^\s+sub: "((?:[^"\\]|\\.)*)"', block, re.M).group(1)
-    projects.append({"slug": slug, "title": title, "sub": sub, "img": IMG[img], "skills": re.findall(r'"([^"]+)"', skills)})
+    desc = re.search(r'^\s+desc: "((?:[^"\\]|\\.)*)"', block, re.M)  # optional hand-written description; else built from sub
+    sub = None if desc else re.search(r'^\s+sub: "((?:[^"\\]|\\.)*)"', block, re.M).group(1)
+    projects.append({"slug": slug, "title": title, "sub": sub, "desc": desc and desc.group(1), "img": IMG[img],
+                     "skills": re.findall(r'"([^"]+)"', skills)})
 
 e = lambda s: html.escape(s.replace('\\"', '"'), quote=True)
 
@@ -110,8 +112,11 @@ pages = {
 for p in projects:
     low = lambda s: re.sub(r"[A-Za-z]+", lambda w: w.group() if w.group().isupper() else w.group().lower(), s)  # keeps AI, ADDIE
     skill = " and ".join(low(s) for s in p["skills"][:2])
-    sub = p["sub"] if p["sub"][-1] in ".?!" else p["sub"] + "."
-    desc = f'{p["title"]}: {skill} by {NAME}, instructional designer. {sub}'
+    if p["desc"]:
+        desc = p["desc"]
+    else:
+        sub = p["sub"] if p["sub"][-1] in ".?!" else p["sub"] + "."
+        desc = f'{p["title"]}: {skill} by {NAME}, instructional designer. {sub}'
     pages[f'project-page/{p["slug"]}/index.html'] = page(
         f'/project-page/{p["slug"]}/', f'{p["title"]} · {NAME}', desc, p["img"], p["title"])
 
