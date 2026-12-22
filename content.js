@@ -85,7 +85,7 @@ const P = SITE + "/project-page/";
 // Project page cards. `slug` => built-in detail page; `ext` => opens original site page.
 export const PROJECTS = [
   { title: "Turning Shoppers into Cardholders", slug: "turning-shoppers-into-cardholders", img: IMG.shoppers, skills: ["Scenario-Based Learning", "AI Simulation Design", "Feedback Design", "Storyboarding", "Accessibility"], tools: ["Articulate Storyline 360", "Devlin.ai", "Gemini Notebook", "Canva", "JavaScript"], blurb: "I designed and developed an AI-powered sales simulation in Articulate Storyline using Devlin.ai to help retail associates practice realistic customer conversations. The experience moves beyond scripted responses by allowing learners to interact directly with an AI customer, assess the customer’s needs, respond to objections, and determine when to continue or back down from the sale.", cta: "Read More" },
-  { title: "Patient Information Confidentiality Policy Review", slug: "patient-information-confidentiality-policy-review", img: IMG.fernwood, skills: ["Scenario-Based Learning", "Action Mapping", "Gamification", "Feedback Design", "Storyboarding"], tools: ["Claude Code", "JavaScript", "Canva", "SCORM"], cta: "Read More" },
+  { title: "Patient Information Confidentiality Policy Review Game", slug: "patient-information-confidentiality-policy-review", img: IMG.fernwood, skills: ["Scenario-Based Learning", "Action Mapping", "Gamification", "Feedback Design", "Storyboarding"], tools: ["Claude Code", "JavaScript", "Canva", "SCORM"], cta: "Read More" },
   { title: "Sending a Professional Email", slug: "sending-a-professional-email", img: IMG.email, skills: ["Scenario-Based Learning", "Assessment Design", "Accessibility", "Video Production", "Storyboarding"], tools: ["Articulate Storyline 360", "Canva", "DaVinci Resolve"], cta: "Read More" },
   { title: "Smartphone Content Creation: Mastering Framing and Audio", slug: "smartphone-content-creation", img: IMG.smartphone, skills: ["Scenario-Based Learning", "Backward Design", "Assessment Design", "Video Production", "ADDIE"], tools: ["Articulate Rise 360", "Canva"], cta: "Read More" },
   { title: "Designing With Gemini Notebook", slug: "designing-with-gemini-notebook", img: IMG.stuartHall, skills: ["Microlearning", "AI-Assisted Learning", "Blended Learning", "Performance Support", "Prompt Design", "Curriculum Design", "Stakeholder Collaboration", "eLearning Development", "Media Literacy"], tools: ["Articulate Rise 360", "Gemini Notebook"], cta: "Read More" },
@@ -549,7 +549,7 @@ figAfter("task-monsters", "User Interaction Model", ["carousel", "Task Monsters 
 ], { auto: true }]);
 
 DETAILS["patient-information-confidentiality-policy-review"] = {
-  title: "Patient Information Confidentiality Policy Review",
+  title: "Patient Information Confidentiality Policy Review Game",
   sub: "Making privacy training something people want to play",
   img: IMG.fernwood,
   embed: ["Patient privacy lesson (slides and game)", "privacy-lesson/index.html"],
