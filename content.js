@@ -598,7 +598,6 @@ DETAILS["oakferry-emerging-talent-program"] = {
       ["Short pieces.", "My students tune out long training, so everything is broken into small parts they can finish and leave. Both videos run under two minutes, and most checklists are only a few items long."],
       ["Freedom to move around.", "Every stop is open from the start. Someone who’s confused about a paycheck can go straight to the bank without finishing the stops before it."],
       ["Progress you can see.", "The red trail grows with each finished task. It turns a list of paperwork into something that feels like getting somewhere, and learners can pick up where they left off."],
-      ["A little humor.", "Starting a job is stressful, so the guide doesn’t take itself too seriously. Try to download one of the sample documents and it reminds you that Oakferry isn’t real."],
     ]],
     ["h2", "The Camtasia Videos"],
     ["p", "Both videos follow Jesse, who just graduated and has never had a job. Each one runs under two minutes and pauses for at least one quiz question, so learners can’t just let it play."],
