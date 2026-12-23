@@ -163,7 +163,7 @@ routes.update({f'project-page/{p["slug"]}/index.html': f'/project-page/{p["slug"
 print("wrote sitemap.xml")
 
 # robots.txt: point to the sitemap; keep the exported lessons and game (shown inside case studies) out of results.
-demos = sorted({urllib.parse.quote(urllib.parse.unquote(d), safe="()") for d in re.findall(r'"([^"/]+)/[^"]*\.html"', content)})
+demos = sorted({urllib.parse.quote(urllib.parse.unquote(d), safe="()") for d in re.findall(r'"([^"/]+)/[^"?]*\.html(?:\?[^"]*)?"', content)})
 (ROOT / "robots.txt").write_text("User-agent: *\n" + "".join(f"Disallow: /{d}/\n" for d in demos) + f"\nSitemap: {ORIGIN}/sitemap.xml\n")
 print("wrote robots.txt")
 

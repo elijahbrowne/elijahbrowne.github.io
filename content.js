@@ -559,7 +559,7 @@ figAfter("task-monsters", "User Interaction Model", ["carousel", "Task Monsters 
 DETAILS["oakferry-emerging-talent-program"] = {
   title: "Oakferry Emerging Talent Program: A 90-Day Guide for New Grads",
   desc: "An interactive onboarding guide for 18-year-olds starting their first job, with Camtasia videos, AI feedback practice and checklists. By Elijah Browne.", // search and link-preview description
-  embed: ["Oakferry Emerging Talent Program (interactive town map)", "oakferry-course-cecc3efa0377/index.html", { link: "Try it in a new tab", allow: "fullscreen; microphone; autoplay" }],
+  embed: ["Oakferry Emerging Talent Program (interactive town map)", "oakferry-course-cecc3efa0377/index.html?v=2", { link: "Try it in a new tab", allow: "fullscreen; microphone; autoplay" }], // raise ?v= after updating the lesson files, so browsers load the new version
   body: [
     ["h2", "Summary"],
     ["p", "I teach high school students, and many of them are starting their first jobs. I built this guide around the things I’ve watched them get stuck on: pay stubs, new hire forms, professional emails and feedback."],
