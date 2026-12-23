@@ -43,23 +43,24 @@ export const CERTS = [
   { t: "Elearning Essentials: Instructional Design", sub: "LinkedIn Learning · 2026" },
 ];
 // About page "Skills": grouped by project stage. `projects` are slugs (the count is how many); `cert` names a CERTS entry.
+// About page skills. `tags` are project skill or tool labels from PROJECTS; each skill links to every project tagged with one of them.
 export const SKILLS = [
   { stage: "Analyze", items: [
-    { t: "Stakeholder and SME collaboration", d: "Working with experts and stakeholders to get the content right.", projects: ["designing-with-gemini-notebook"] },
+    { t: "Stakeholder and SME collaboration", d: "Working with experts and stakeholders to get the content right.", tags: ["Stakeholder Collaboration"] },
     { t: "Needs analysis", d: "Finding the gap between current and needed performance.", cert: "How to Conduct a Learning Needs Analysis" },
   ]},
   { stage: "Design", items: [
-    { t: "Curriculum design", d: "Planning the goals, sequence and content of a course.", projects: ["smartphone-content-creation", "designing-with-gemini-notebook"] },
-    { t: "Scenario-based learning", d: "Teaching through realistic, branching situations.", projects: ["turning-shoppers-into-cardholders", "patient-information-confidentiality-policy-review", "sending-a-professional-email", "smartphone-content-creation"] },
-    { t: "Assessment design", d: "Writing quizzes, knowledge checks and rubrics.", projects: ["sending-a-professional-email", "smartphone-content-creation"] },
-    { t: "Onboarding programs", d: "Getting new hires or customers up to speed." },
-    { t: "Storyboarding and scripting", d: "Planning screens, visuals and narration.", projects: ["turning-shoppers-into-cardholders", "patient-information-confidentiality-policy-review", "sending-a-professional-email"] },
+    { t: "Curriculum design", d: "Planning the goals, sequence and content of a course.", tags: ["Curriculum Design", "Backward Design", "ADDIE"] },
+    { t: "Scenario-based learning", d: "Teaching through realistic, branching situations.", tags: ["Scenario-Based Learning"] },
+    { t: "Assessment design", d: "Writing quizzes, knowledge checks and rubrics.", tags: ["Assessment Design"] },
+    { t: "Onboarding programs", d: "Getting new hires or customers up to speed.", tags: ["Onboarding Design"] },
+    { t: "Storyboarding and scripting", d: "Planning screens, visuals and narration.", tags: ["Storyboarding"] },
   ]},
   { stage: "Develop", items: [
-    { t: "eLearning and microlearning", d: "Building self-paced courses and short modules.", projects: ["turning-shoppers-into-cardholders", "sending-a-professional-email", "smartphone-content-creation", "designing-with-gemini-notebook"] },
-    { t: "Job aids", d: "Quick guides and tools people use on the job.", projects: ["designing-with-gemini-notebook"] },
-    { t: "AI-assisted design", d: "Using AI tools to speed up design and content creation.", projects: ["designing-with-gemini-notebook", "task-monsters"] },
-    { t: "Video-based learning", d: "Teaching through instructional and walkthrough videos.", projects: ["sending-a-professional-email", "smartphone-content-creation"] },
+    { t: "eLearning and microlearning", d: "Building self-paced courses and short modules.", tags: ["Microlearning", "eLearning Development", "Articulate Storyline 360", "Articulate Rise 360", "SCORM"] },
+    { t: "Job aids", d: "Quick guides and tools people use on the job.", tags: ["Performance Support"] },
+    { t: "AI-assisted design", d: "Using AI tools to speed up design and content creation.", tags: ["AI-Assisted Design", "AI-Assisted Learning"] },
+    { t: "Video-based learning", d: "Teaching through instructional and walkthrough videos.", tags: ["Video Production"] },
     { t: "Help documentation", d: "Writing help articles and organizing a help library." },
   ]},
   { stage: "Deliver", items: [
@@ -305,6 +306,9 @@ PROJECTS.forEach((p) => {
   p.skillList = [...p.skills, ...(p.tools || [])]; // tools are searchable but not shown
   p.skills = "Skills: " + p.skills.join(", ");
 });
+SKILLS.forEach((g) => g.items.forEach((s) => {
+  if (s.tags) s.projects = PROJECTS.filter((p) => p.slug && s.tags.some((t) => p.skillList.includes(t))).map((p) => p.slug);
+}));
 const counts = {};
 PROJECTS.forEach((p) => p.skillList.forEach((s) => (counts[s] = (counts[s] || 0) + 1)));
 export const TOOLS = new Set(PROJECTS.flatMap((p) => p.tools || []));
