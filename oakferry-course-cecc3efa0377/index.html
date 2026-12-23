@@ -142,6 +142,7 @@ h2{font-family:Outfit,Figtree,sans-serif;font-size:19px;line-height:1.2;margin:0
 .bleft{font-weight:600;margin:12px 0 4px}
 .modal.doc .mbox{width:min(760px,100%)}.docv{position:relative;max-height:calc(100dvh - 150px);overflow:auto;background:var(--soft);padding:14px}.docv img{display:block;width:100%;height:auto;border:1.5px solid var(--navy);border-radius:6px;background:#fff}
 .dlb{position:sticky;top:0;float:right;z-index:2;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;margin:0 0 -40px;font:700 15px Figtree,sans-serif;color:#fff;background:var(--navy);border:2px solid var(--navy);border-radius:99px;cursor:pointer;box-shadow:0 2px 0 rgba(0,0,0,.2)}.dlb svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.dlb:hover{background:var(--acc);border-color:var(--acc)}
+.dnote{clear:none;margin:0 0 12px;padding:8px 150px 0 2px;font:600 16px/1.4 Figtree,sans-serif;color:var(--ink)}@media(max-width:560px){.dnote{padding-right:0;padding-top:48px}}
 .dlmsg{position:sticky;top:48px;z-index:2;clear:both;float:right;max-width:260px;margin:0 0 -60px;padding:0;font-weight:600;font-size:14px}.dlmsg:not(:empty){padding:8px 12px;background:#fff;border:2px solid var(--navy);border-radius:10px;box-shadow:0 3px 0 rgba(0,0,0,.15)}
 .mfoot{display:flex;justify-content:flex-end;padding:10px 14px}.mfoot:has(#mDone[hidden]){display:none}
 .btn{min-height:44px;border:0;border-radius:999px;background:var(--acc);color:#fff;font:700 15px Outfit,Figtree,sans-serif;padding:0 20px}.btn:disabled{background:#9DB3BD;cursor:default}
@@ -176,7 +177,7 @@ const STOPS=[
    training:[{kind:'video',title:'Reading your first pay stub',sub:'Video · 1 min 40 s',src:'videos/two-weeks/index.html'},{kind:'tool',title:'Split your paycheck',sub:'Practice · 50/30/20 budget'}],
    documents:[{title:'Sample pay stub',sub:'PDF · 1 page',src:'docs/pay-stub.jpg'},{title:'Employee portal guide',sub:'PDF · 1 page',src:'docs/portal-guide.jpg'}],checklist:['Finish safety training','Finish workplace conduct training','Check your pay stub in the employee portal','Read the time-off policy']},
   {name:'30 days',place:'Coffee shop',q:'Ask for feedback',
-   training:[{kind:'sim',title:'Practice the feedback chat with Anna',sub:'Conversation practice',src:DEVLIN_30_DAY}],documents:[{title:'Self-evaluation: training sample',sub:'PDF · 1 page',src:'docs/self-evaluation-sample.jpg'},{title:'Self-evaluation: blank',sub:'PDF · 1 page',src:'docs/self-evaluation-blank.jpg'}],checklist:['Schedule a check-in with Anna']},
+   training:[{kind:'doc',title:'Sample self-reflection',sub:'Read this first',src:'docs/self-evaluation-sample.jpg',note:'Review this sample self-reflection before you practice your own in Training.'},{kind:'sim',title:'Practice the feedback chat with Anna',sub:'Conversation practice',src:DEVLIN_30_DAY,after:0}],documents:[{title:'Self-evaluation: training sample',sub:'PDF · 1 page',src:'docs/self-evaluation-sample.jpg',note:'Review this sample self-reflection before you practice your own in Training.'},{title:'Self-evaluation: blank',sub:'PDF · 1 page',src:'docs/self-evaluation-blank.jpg'}],checklist:['Schedule a check-in with Anna']},
   {name:'Day 90',place:'Manager’s office',q:'Your 90-day review',hide:['t','d'],training:[],documents:[],checklist:['Write a self-reflection on your first 90 days','Set up your health insurance','Set goals with Anna in your 90-day review']}
 ];
 const START='Graduation', SIGN='Oakferry';
@@ -393,7 +394,7 @@ function render(){
   updateMap();
   const pop=$('phase');pop.hidden=!open;if(!open)return;
   const p=P[sel],S=STOPS[sel];
-  const tr=(t,j)=>{const id=`${sel+1}:t${j}`,on=done.has(id),lk=!on&&blocker(id),soon=t.kind==='soon',ico={video:'play',link:'link',sim:'chat',soon:'clock',tool:'pie'}[t.kind];
+  const tr=(t,j)=>{const id=`${sel+1}:t${j}`,on=done.has(id),lk=!on&&(blocker(id)||(t.after!=null&&!done.has(`${sel+1}:t${t.after}`))),soon=t.kind==='soon',ico={doc:'doc',video:'play',link:'link',sim:'chat',soon:'clock',tool:'pie'}[t.kind];
     const inner=`<span class="ti">${ic(ico)}</span><span class="rtx"><b>${esc(t.title)}</b><small>${esc(t.sub||'')}</small></span>${on?`<span class="ok">${ic('check')}</span>`:''}`;
     if(soon)return `<li><div class="row soon">${inner}</div></li>`;
     if(t.kind==='link')return `<li><a class="row${on?' on':''}${lk?' lk':''}" href="${esc(t.src)}" target="_blank" rel="noopener" data-open="${j}">${inner}</a></li>`;
@@ -439,6 +440,8 @@ function blocker(id){const s=+id.split(':')[0];for(let i=0;i<s-1;i++)if(!P[i].it
 function finish(id){const p=P[+id.split(':')[0]-1],was=isDone(p);if(done.has(id))return;done.add(id);save();render();
   if(!was&&isDone(p))toast(P.every(p=>!p.items.length||isDone(p))?'That’s everything so far. Nice work':`${p.name}: done`)}
 $('phase').addEventListener('click',e=>{const d=e.target.closest('[data-doc]');if(d){openModal({kind:'doc',...STOPS[sel].documents[+d.dataset.doc]},null,d);return}const a=e.target.closest('[data-open]');if(!a)return;const j=+a.dataset.open,t=STOPS[sel].training[j],id=`${sel+1}:t${j}`,b=!done.has(id)&&blocker(id);if(b){e.preventDefault();toast(`Finish ${b.stop} first`);return}
+  if(!done.has(id)&&t.after!=null&&!done.has(`${sel+1}:t${t.after}`)){e.preventDefault();toast(`Open “${STOPS[sel].training[t.after].title}” first`);return}
+  if(t.kind==='doc'){e.preventDefault();openModal(t,null,a);finish(id);return}
   if(t.kind==='link'){finish(id);return}
   e.preventDefault();openModal(t,id)});
 $('phase').addEventListener('change',e=>{const id=e.target.dataset.id;if(!id)return;if(e.target.checked){const b=blocker(id);if(b){e.target.checked=false;toast(`Finish ${b.stop} first`);return}finish(id)}else{done.delete(id);save();render()}$('c'+id.replace(':c','-'))?.focus()});
@@ -447,7 +450,7 @@ const DL=['Nice try! Oakferry is a made-up company, lol. There’s nothing to do
 let cur=null;
 function openModal(t,id,from){cur={t,id,from};const m=$('modal'),sim=t.kind==='sim',tool=t.kind==='tool',doc=t.kind==='doc';
   $('mTitle').textContent=t.title;m.classList.toggle('sim',sim);m.classList.toggle('tool',tool);m.classList.toggle('doc',doc);
-  $('mBody').innerHTML=doc?`<div class="docv"><button type="button" class="dlb" id="dlb">${ic('dl')}Download</button><p class="dlmsg" id="dlmsg" role="status"></p><img src="${esc(t.src)}" alt="${esc(t.title)}, a sample Oakferry document"></div>`:tool?budgetHTML():!t.src?'<p class="empty">This practice isn’t connected yet.</p>'
+  $('mBody').innerHTML=doc?`<div class="docv"><button type="button" class="dlb" id="dlb">${ic('dl')}Download</button><p class="dlmsg" id="dlmsg" role="status"></p>${t.note?`<p class="dnote">${esc(t.note)}</p>`:''}<img src="${esc(t.src)}" alt="${esc(t.title)}, a sample Oakferry document"></div>`:tool?budgetHTML():!t.src?'<p class="empty">This practice isn’t connected yet.</p>'
     :`<iframe id="mFrame" src="${esc(t.src)}" title="${esc(t.title)}" allow="${sim?'microphone; ':''}fullscreen; autoplay" allowfullscreen></iframe>`;
   if(tool)budgetWire();
   if(doc){let n=0;$('dlb').addEventListener('click',()=>{$('dlmsg').textContent=DL[n++%DL.length]})}
