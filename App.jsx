@@ -175,7 +175,7 @@ function About() {
         <div className="about">
           <div>
             <h1 className="pg">About Me</h1>
-            <div className="prose">{ABOUT.map((t) => <p key={t}>{t}</p>)}</div>
+            <div className="prose">{ABOUT.map((t) => <p key={t}><Rich text={t} /></p>)}</div>
           </div>
           <Img className="about-i" src="images/about.jpg" alt="Elijah standing beside a row of computers, looking on as students work at their screens during a class session. The photo is black and white except for Elijah, who is in color." />
         </div>

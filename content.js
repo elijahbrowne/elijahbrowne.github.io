@@ -22,9 +22,9 @@ export const IMG = {
 export const INTRO = "I’m an educator and instructional designer with two-plus years of secondary teaching and a background in educational media. I design learning that starts with the learner: clear objectives, real-world practice, and technology used with purpose. One of my classroom assignments was featured in the 2024 EDUCAUSE Horizon Report: Teaching and Learning Edition.";
 
 export const ABOUT = [
-  "I’m an educator and instructional designer who enjoys bringing together education, technology, and creativity to create meaningful learning experiences.",
-  "My experience as an educator has taught me to look at learning from the learner’s perspective—what makes something engaging, intuitive, accessible, and worth their time. I also have a background in instructional technology and multimedia, which allows me to approach design from both an educational and technical perspective.",
-  "One of my classroom assignments, the For-Against-Neutral Assignment, was featured in the 2024 EDUCAUSE Horizon Report: Teaching and Learning Edition.",
+  "I’m an instructional designer and educator who enjoys bringing together education, technology, and creativity to create meaningful learning experiences.",
+  "Currently, I’m an instructional designer at Voxxy, an event management startup, where I design onboarding that helps new customers learn the platform. I also teach life skills to high school students. Teaching has shown me how to look at learning from the learner’s perspective: what makes something engaging, intuitive, accessible, and worth their time. My background in instructional technology and multimedia lets me approach design from both an educational and a technical perspective.",
+  "One of my classroom assignments, the For-Against-Neutral Assignment, was featured in the [2024 EDUCAUSE Horizon Report: Teaching and Learning Edition](https://library.educause.edu/resources/2024/5/2024-educause-horizon-report-teaching-and-learning-edition).",
   "I’m passionate about designing experiences that don’t just deliver information, but help people understand, explore, and apply what they learn.",
 ];
 
