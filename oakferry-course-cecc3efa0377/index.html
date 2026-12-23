@@ -451,7 +451,7 @@ function openModal(t,id,from){cur={t,id,from};const m=$('modal'),sim=t.kind==='s
     :`<iframe id="mFrame" src="${esc(t.src)}" title="${esc(t.title)}" allow="${sim?'microphone; ':''}fullscreen; autoplay" allowfullscreen></iframe>`;
   if(tool)budgetWire();
   if(doc){let n=0;$('dlb').addEventListener('click',()=>{$('dlmsg').textContent=DL[n++%DL.length]})}
-  $('mDone').hidden=sim||doc;$('mDone').textContent=tool?(done.has(id)?'Done':'I’m done'):done.has(id)?'Watched':'Mark as watched';$('mDone').disabled=done.has(id);
+  $('mDone').hidden=doc;$('mDone').textContent=sim?(done.has(id)?'Chat done':'I finished the chat'):tool?(done.has(id)?'Done':'I’m done'):done.has(id)?'Watched':'Mark as watched';$('mDone').disabled=done.has(id);
   m.hidden=false;$('mClose').focus()}
 function closeModal(){$('modal').hidden=true;$('mBody').innerHTML='';const r=cur;cur=null;if(r?.from){r.from.isConnected?r.from.focus():$('phase').querySelector(`[data-doc]`)?.focus()}else if(r)$('phase').querySelector(`[data-open="${r.id.split(':t')[1]}"]`)?.focus()}
 $('mClose').addEventListener('click',closeModal);

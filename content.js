@@ -85,7 +85,7 @@ const P = SITE + "/project-page/";
 
 // Project page cards. `slug` => built-in detail page; `ext` => opens original site page.
 export const PROJECTS = [
-  { title: "Oakferry Emerging Talent Program", slug: "oakferry-emerging-talent-program", img: IMG.oakferry, skills: ["Onboarding Design", "Performance Support", "Microlearning", "AI Simulation Design", "Video Production", "Storyboarding", "Character Design", "AI-Assisted Design", "Assessment Design", "Feedback Design"], tools: ["Camtasia", "Claude", "Devlin.ai"], blurb: "An interactive town map that guides new grads through their first 90 days on the job, with videos, an AI practice conversation, sample documents and checklists.", imgPos: "left top", cta: "Read More" },
+  { title: "Oakferry Emerging Talent Program", slug: "oakferry-emerging-talent-program", img: IMG.oakferry, skills: ["Onboarding Design", "Performance Support", "Microlearning", "AI Simulation Design", "Video Production", "Storyboarding", "Character Design", "AI-Assisted Design", "Assessment Design", "Feedback Design"], tools: ["Camtasia", "Claude", "Devlin.ai", "SCORM", "Moodle"], blurb: "An interactive town map that guides new grads through their first 90 days on the job, with videos, an AI practice conversation, sample documents and checklists.", imgPos: "left top", cta: "Read More" },
   { title: "Turning Shoppers into Cardholders", slug: "turning-shoppers-into-cardholders", img: IMG.shoppers, skills: ["Scenario-Based Learning", "AI Simulation Design", "Feedback Design", "Storyboarding", "Accessibility"], tools: ["Articulate Storyline 360", "Devlin.ai", "Gemini Notebook", "Canva", "JavaScript"], blurb: "I designed and developed an AI-powered sales simulation in Articulate Storyline using Devlin.ai to help retail associates practice realistic customer conversations. The experience moves beyond scripted responses by allowing learners to interact directly with an AI customer, assess the customer’s needs, respond to objections, and determine when to continue or back down from the sale.", cta: "Read More" },
   { title: "Patient Information Confidentiality Policy Review Game", slug: "patient-information-confidentiality-policy-review", img: IMG.fernwood, skills: ["Scenario-Based Learning", "Action Mapping", "Gamification", "Feedback Design", "Storyboarding"], tools: ["Claude Code", "JavaScript", "Canva", "SCORM"], cta: "Read More" },
   { title: "Sending a Professional Email", slug: "sending-a-professional-email", img: IMG.email, skills: ["Scenario-Based Learning", "Assessment Design", "Accessibility", "Video Production", "Storyboarding"], tools: ["Articulate Storyline 360", "Canva", "DaVinci Resolve"], cta: "Read More" },
@@ -265,7 +265,7 @@ export const DETAILS = {
 
 // "At a glance" box at the top of each case study, for reviewers who only skim.
 export const GLANCE = {
-  "oakferry-emerging-talent-program": { Audience: "18-year-olds starting their first job at Oakferry, a fictional store", Deliverable: "An interactive town map with videos, an AI practice conversation, sample documents and checklists", Tools: "Camtasia, Claude, devlin.ai", Timeline: "2 days" },
+  "oakferry-emerging-talent-program": { Audience: "18-year-olds starting their first job at Oakferry, a fictional store", Deliverable: "An interactive town map with videos, an AI practice conversation, sample documents and checklists, plus a SCORM 1.2 package", Tools: "Camtasia, Claude, devlin.ai, SCORM, Moodle", Timeline: "2 days" },
   "turning-shoppers-into-cardholders": { Audience: "Retail associates at a department store (fictional BroadLane brief)", Tools: "Articulate Storyline 360, Devlin.ai, Gemini Notebook, Canva", Timeline: "Approx. 8 hours", Deliverable: "Storyline course with an embedded AI customer simulation" },
   "patient-information-confidentiality-policy-review": { Audience: "Front-desk and clinical staff at a health clinic (fictional Fernwood)", Tools: "Claude Code, HTML5, JavaScript, Canva", Timeline: "Approx. 7 hours, plus a second round for the player", Deliverable: "HTML5 eLearning module with narrated slides and a browser game, plus a SCORM package for the game" },
   "sending-a-professional-email": { Audience: "New workers (originally 10th-grade students)", Tools: "Articulate Storyline 360, Canva, DaVinci Resolve", Timeline: "Approx. 2 days", Deliverable: "Self-paced Storyline course with a captioned video and scenario-based questions" },
@@ -560,6 +560,7 @@ DETAILS["oakferry-emerging-talent-program"] = {
     ["h2", "Summary"],
     ["p", "I teach high school students, and many of them are starting their first jobs. I built this guide around the things I’ve watched them get stuck on: pay stubs, new hire forms, professional emails and feedback."],
     ["p", "The guide is a walk across town. It starts at graduation and makes five stops, ending in the manager’s office on day 90. New hires can open it whenever they need it, so the help is there on day 90 as well as on day one."],
+    ["p", "It’s also packaged with SCORM 1.2 and tested in Moodle, so a company could assign it in its own learning management system (LMS) and see who finishes."],
     ["h2", "The Challenge"],
     ["p", "My students have told me about their job training. They didn’t understand all the forms they had to fill out, and they checked out while someone explained them."],
     ["p", "In class, I see the other half of the problem. Students mix up gross and net pay. Giving a professional email the right tone takes practice, which is why that lesson has been a staple in my class. Accepting and receiving feedback is hard for them too."],
@@ -647,6 +648,10 @@ DETAILS["oakferry-emerging-talent-program"] = {
       ["p", "Jesse asks their manager, Anna, and learns that it’s not a mistake. The video then walks through the pay stub one part at a time. Gross pay, deductions and net pay each turn gold as they’re named, so learners always know where to look."],
       ["p", "Next, three jars introduce the 50/30/20 rule for needs, wants and savings. Learners answer two questions along the way: which number landed in Jesse’s account, and about how much of it to save. Both use the numbers from Jesse’s pay stub, so learners practice on the example they just saw."],
     ]],
+    ["h2", "Built for an LMS"],
+    ["p", "The guide started as a web page that saves progress in the learner’s browser. That works for someone exploring on their own, but a company like Oakferry would need to know who finished."],
+    ["p", "So I packaged it with SCORM 1.2, a standard that lets an LMS launch the guide and record when a learner completes it. The guide is marked complete once every item is checked off. There’s no pass or fail, because the goal is to get new hires ready, not to grade them."],
+    ["p", "I tested the package in Moodle to make sure it works inside a real LMS and not only on my own website."],
     ["h2", "Reflection"],
     ["p", "My students shaped this project more than any tool did. Knowing where they get stuck told me what each stop had to do, and that made it easier to choose between a video, a conversation and a checklist."],
     ["p", "I also want to add captions to the Camtasia videos. The free version of Camtasia doesn’t let me do that, so they’re still on my list."],
