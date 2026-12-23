@@ -371,7 +371,7 @@ function buildMap(){
     e.className='wp'+(s?'':' start');e.style.left=(x/L.W*100)+'%';e.style.top=(y/L.H*100)+'%';
     e.innerHTML='<span class="dot"></span><span class="lbl"><b></b><span></span></span>';
     if(s){e.type='button';e.dataset.i=s-1;e.querySelector('b').textContent=P[s-1].name;wps.push(e)}
-    else{e.querySelector('b').textContent=START;e.querySelector('.lbl span').remove()}
+    else{e.querySelector('.lbl').remove()}
     box.appendChild(e)});
   M={segEls,segLen,cum,wps,walk:$('walk'),here:$('here'),chs:[...svg.querySelectorAll('#chev path')],stopPts,L,w,h};
   updateMap();placePop();
