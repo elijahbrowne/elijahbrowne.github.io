@@ -652,6 +652,10 @@ DETAILS["oakferry-emerging-talent-program"] = {
       ["p", "Jesse asks their manager, Anna, and learns that it’s not a mistake. The video then walks through the pay stub one part at a time. Gross pay, deductions and net pay each turn gold as they’re named, so learners always know where to look."],
       ["p", "Next, three jars introduce the 50/30/20 rule for needs, wants and savings. Learners answer two questions along the way: which number landed in Jesse’s account, and about how much of it to save. Both use the numbers from Jesse’s pay stub, so learners practice on the example they just saw."],
     ]],
+    ["btns", [
+      ["Watch Video 1: First Day", "oakferry-course-cecc3efa0377/videos/before-you-start/index.html"],
+      ["Watch Video 2: Pay Stub", "oakferry-course-cecc3efa0377/videos/two-weeks/index.html"],
+    ]],
     ["h2", "Built for an LMS"],
     ["p", "The guide started as a web page that saves progress in the learner’s browser. That works for someone exploring on their own, but a company like Oakferry would need to know who finished."],
     ["p", "So I packaged it with SCORM 1.2, a standard that lets an LMS launch the guide and record when a learner completes it. The guide is marked complete once every item is checked off. There’s no pass or fail, because the goal is to get new hires ready, not to grade them."],

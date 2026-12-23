@@ -395,6 +395,15 @@ function Block({ b }) {
     </table></div>
   );
   if (t === "fig") return <Fig f={v} />;
+  // Row of blue buttons that open pages in a new tab: ["btns", [[label, href], ...]]. Counted as watch_video.
+  if (t === "btns") return (
+    <div className="btn-row">
+      {v.map(([label, href]) => (
+        <a key={href} className="btn" href={href} target="_blank" rel="noreferrer"
+          onClick={(e) => track("event", "watch_video", { project: e.currentTarget.closest("[data-project]")?.dataset.project || document.querySelector(".detail h1")?.textContent, video: label })}>{label}</a>
+      ))}
+    </div>
+  );
   if (t === "carousel") return <Carousel label={v} slides={w} {...(x || {})} />;
   if (t === "embed") return (
     <div className="embed" id={x}>
