@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>White Desk Media</title>
+<meta name="description" content="Video editing by Elijah Browne at White Desk Media: podcasts, interviews, documentaries and instructional videos, with affordable pricing.">
+<meta property="og:title" content="White Desk Media">
+<meta property="og:description" content="Video editing by Elijah Browne at White Desk Media: podcasts, interviews, documentaries and instructional videos, with affordable pricing.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik+Glitch&family=Pirata+One&family=Syne:wght@500;700;800&display=swap">
+<style>
+body{margin:0}img{max-width:100%}
+:root{color-scheme:dark;--bg:#000;--ink:#fff;--loud:"Rubik Glitch","Arial Black",sans-serif;--sharp:"Pirata One","Old English Text MT",serif;--line:#3a3a3a;--soft:#b8b8b8;--tile:#161616}
+:root[data-mode=light]{color-scheme:light;--bg:#fff;--ink:#000;--line:#c4c4c4;--soft:#555;--tile:#ececec}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+#blank{display:grid;place-content:center;text-align:center;padding:24px;color:var(--soft);font-size:20px}
+html{scroll-behavior:smooth;scroll-padding-top:84px;background:var(--bg)}
+html.locked{overflow:hidden}
+body{background:var(--bg);color:var(--ink);font:500 17px/1.6 Syne,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+html.locked body{overflow:hidden}
+a{color:var(--ink);text-underline-offset:4px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.wrap,header,footer{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap>*,.bar,.foot{max-width:1240px;margin-inline:auto}
+header{position:fixed;inset:0 0 auto;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;column-gap:24px;min-height:64px}
+.brand{font-family:var(--sharp);font-weight:400;font-size:32px;line-height:1.2;text-decoration:none;white-space:nowrap}
+nav{display:flex;flex-wrap:wrap;column-gap:24px}
+nav a{display:flex;align-items:center;min-height:44px;font-size:16px;text-decoration:none}
+#mode{padding:4px 14px}@media(max-width:560px){#mode{margin-left:auto}}
+nav a:hover{text-decoration:underline}
+header nav{column-gap:4px}
+header nav a{min-height:36px;margin-block:4px;padding:0 12px}
+header nav a[aria-current]{background:var(--ink);color:var(--bg);text-decoration:none}
+#intro{position:relative;height:100vh;height:100svh;background:var(--bg)}
+#intro video,#blank{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:var(--tile)}
+#gate{position:fixed;inset:0;z-index:6;width:100%;background:var(--bg);display:grid;place-content:center;text-align:center;padding:24px}
+#gate b{font-family:var(--loud);font-weight:400;font-size:clamp(36px,12vw,140px);line-height:1.05}
+#gate span{margin-top:20px;font-family:var(--sharp);font-weight:400;font-size:34px;line-height:1.2}
+#tag{position:absolute;inset:64px 0 80px;z-index:1;margin:0;max-width:none;display:grid;place-content:center;justify-items:center;text-align:center;pointer-events:none}
+.loud{font-family:var(--loud);font-size:min(16vw,25vh,216px);line-height:1.15;white-space:nowrap}
+.cut{position:relative;font-family:var(--sharp);font-size:min(23vw,36vh,310px);line-height:1;white-space:nowrap}
+.cut i{display:block;font-style:normal;clip-path:polygon(-5% -10%,105% -10%,105% 43.4%,-5% 61.4%);transform:translate(calc(var(--p,0)*-.32em),calc(var(--p,0)*-.1em)) rotate(calc(var(--p,0)*-3deg))}
+.cut i+i{position:absolute;inset:0;clip-path:polygon(-5% 61%,105% 43%,105% 115%,-5% 115%);transform:translate(calc(var(--p,0)*.32em),calc(var(--p,0)*.2em)) rotate(calc(var(--p,0)*3deg))}
+#intro{overflow:hidden}
+/* "Edit loud." is always a moving rainbow */
+.rain{padding-inline:.08em;margin-inline:-.08em;background:linear-gradient(90deg,#ff2d2d,#ff9a00,#ffe600,#22dd55,#00c8ff,#6a5cff,#ff3dcb,#ff2d2d) 0 0/200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rain 4s linear infinite}
+:root[data-mode=light] .rain{background-image:linear-gradient(90deg,#e00000,#d95f00,#a88400,#008a2e,#0078c8,#4b32e0,#d0009c,#e00000)}
+.dot{margin-left:.2em}
+@keyframes rain{from{background-position:200% 0}to{background-position:0 0}}
+@media(prefers-reduced-motion:reduce){.rain{animation:none}}
+.sign{display:flex;flex-wrap:wrap;align-items:center;gap:0 10px}
+.sign .rain{font-family:var(--loud);font-size:28px;line-height:1.4;white-space:nowrap}
+.sign b{font-family:var(--sharp);font-weight:400;font-size:38px;line-height:1.2}
+#ctl{position:absolute;z-index:1;left:0;right:0;bottom:0;padding:24px max(5vw,16px) calc(28px + env(safe-area-inset-bottom,0px));display:flex;justify-content:flex-end;align-items:center;gap:16px}
+.btn.ico{width:48px;height:48px;padding:7px;justify-content:center}
+.ico svg{flex:none;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 20px;border:1px solid var(--ink);text-decoration:none;background:var(--bg);color:var(--ink)}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.ico svg.solid{fill:currentColor;stroke:none}
+#prog{position:absolute;left:0;bottom:0;height:4px;width:100%;background:var(--ink);transform:scaleX(0);transform-origin:left}
+section.wrap{padding-block:clamp(64px,9vw,120px);border-top:1px solid var(--line)}
+h2{font-family:var(--loud);font-size:clamp(38px,6.5vw,80px);line-height:1.15;margin:0 0 36px;font-weight:400}
+h3{font-family:var(--sharp);font-size:44px;line-height:1.1;margin:0 0 20px;font-weight:400}
+p{margin:0 0 18px;max-width:62ch}
+.about{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(28px,6vw,88px);align-items:center}
+.about p{font-size:19px}
+.photo{aspect-ratio:4/5;background:var(--tile);border:1px solid var(--line);display:block;width:100%;height:auto;object-fit:cover;object-position:50% 12%}
+.group+.group{margin-top:72px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.item{align-self:start;padding:0;text-align:left;display:block;width:100%}
+.thumb{display:grid;place-items:center;aspect-ratio:16/9;background:var(--tile);border:1px solid var(--line)}
+.tall .thumb{aspect-ratio:9/16}
+.item:hover .thumb{border-color:var(--ink)}
+.thumb svg{width:44px;height:44px;fill:var(--ink)}
+.item strong{display:block;margin-top:12px;line-height:1.35}
+.tall .grid{max-width:900px}
+.quote{margin-block:0}
+.quote blockquote{margin:0;font-family:var(--sharp);font-size:clamp(40px,6.6vw,88px);line-height:1.05;text-wrap:balance}
+.quote figcaption{margin-top:24px;font-size:18px;color:var(--soft)}
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.tier{border:1px solid var(--ink);padding:28px}
+.tier h3{margin:0}
+.price{font-family:var(--loud);font-size:52px;line-height:1.1;margin:20px 0}
+.price b{font:700 60px/1 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.02em}
+.price span{font:500 17px/1.4 Syne,Arial,sans-serif}
+.deal{max-width:none;margin:32px 0 0;font-size:20px}
+.wrap>.deal,.wrap>.fine,.wrap>.one,.wrap>.two{margin-inline:auto}
+.tier .rain{white-space:nowrap}
+.tiers.one{grid-template-columns:minmax(0,1fr);margin-top:24px}
+.tiers.two{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:24px}
+@media(max-width:700px){.tiers.two{grid-template-columns:minmax(0,1fr)}}
+.fine{max-width:none;margin:10px 0 0;font-size:15px;color:var(--soft)}
+.tier ul{list-style:none;margin:0;padding:0;color:var(--soft)}
+.tier li{padding:12px 0;border-top:1px solid var(--line)}
+@media(max-width:700px){.tiers{grid-template-columns:minmax(0,1fr)}}
+.awards{list-style:none;padding:0;margin:0}
+.awards li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:24px;padding:26px 0;border-top:1px solid var(--line);font-size:24px;line-height:1.3;font-weight:700}
+.awards li:last-child{border-bottom:1px solid var(--line)}
+.awards small{display:block;margin-top:6px;font-size:16px;font-weight:400;color:var(--soft)}
+.mail{display:inline-block;font-size:clamp(20px,4vw,40px);font-weight:700;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);padding-block:20px calc(20px + env(safe-area-inset-bottom,0px))}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 28px}
+dialog{width:min(1120px,calc(100vw - 32px));max-width:none;max-height:calc(100vh - 32px);overflow:auto;background:var(--bg);color:var(--ink);border:1px solid var(--ink);padding:clamp(16px,3vw,32px)}
+dialog::backdrop{background:rgba(0,0,0,.85)}
+.top{display:flex;justify-content:flex-end;margin-bottom:16px}
+.play{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.play.v{grid-template-columns:minmax(0,340px) minmax(0,1fr)}
+.frame{aspect-ratio:16/9;background:var(--tile);border:1px solid var(--line);display:grid;place-items:center;color:var(--soft)}
+.v .frame{aspect-ratio:9/16;max-height:72vh}
+.grid.duo{grid-template-columns:repeat(2,minmax(0,1fr))}
+.thumb.pic{position:relative}.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* Text slides in from the left on the way down. Section titles and the photo stay put. */
+@media screen and (prefers-reduced-motion:no-preference){.slide{transform:translateX(-100vw);transition:transform .9s cubic-bezier(.16,1,.3,1) var(--d,0s)}.slide.in{transform:none}}
+.thumb.pic svg{position:absolute;left:0;bottom:0;width:56px;height:56px;padding:14px;background:var(--bg)}
+.cover{font-family:var(--sharp);font-size:clamp(34px,3.6vw,48px);line-height:1.05;text-align:center;padding:16px 16px 40px}
+.cover small{display:block;margin-top:8px;font:500 15px/1.4 Syne,Arial,sans-serif;color:var(--soft)}
+.a .frame{aspect-ratio:auto;height:352px;border:0;background:none}
+.a .frame:has(.blocked){height:200px;background:var(--tile);border:1px solid var(--line)}
+.blocked{margin:0;padding:24px;text-align:center;max-width:34ch}
+.thumb{overflow:hidden}.frame iframe,.frame video{min-height:0}.frame video{display:block;background:#000}
+.frame iframe,.frame video{width:100%;height:100%;border:0}
+@media(max-width:700px){.about{grid-template-columns:minmax(0,1fr)}.photo{max-width:360px;width:100%}
+.group:not(.tall) .grid{grid-template-columns:minmax(0,1fr)}.tall .grid{gap:12px}.tall strong{font-size:15px}
+.awards li{grid-template-columns:64px minmax(0,1fr);gap:12px;font-size:19px}}
+@media(max-width:560px){.play,.play.v{grid-template-columns:minmax(0,1fr)}.v .frame{max-height:56vh}
+.bar{padding-top:10px;column-gap:12px}.bar .brand{font-size:29px}.bar nav{order:3;width:100%;flex-wrap:nowrap;justify-content:space-between;column-gap:0}header nav a{padding:0 6px;font-size:clamp(12px,3.7vw,16px)}html{scroll-padding-top:104px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header id="head" hidden><div class="bar"><a class="brand" href="#intro">White Desk Media</a>
+<nav aria-label="Main" style="margin-left:auto"><a href="#about">About</a><a href="#portfolio">Portfolio</a><a href="#pricing">Pricing</a><a href="#awards">Awards</a><a href="#contact">Contact</a></nav><button class="btn" id="mode">Light</button></div></header>
+
+<div id="intro">
+  <div id="blank"></div>
+  <button id="gate" hidden><b>You found it.</b><span>Tap to enter</span></button>
+  <p id="tag" aria-label="Edit loud. Cut sharp." hidden><span class="loud rain" aria-hidden="true">Edit loud<span class="dot">.</span></span><span class="cut" aria-hidden="true"><i>Cut sharp.</i><i>Cut sharp.</i></span></p>
+  <div id="ctl"><a class="btn ico" id="ig" href="https://www.instagram.com/whitedeskmedia" target="_blank" rel="noopener" aria-label="White Desk Media on Instagram" title="Instagram" hidden><svg class="solid" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a><button class="btn ico" id="again" aria-label="Replay intro" title="Replay" hidden><svg viewBox="2.6 2.4 18.8 18.8" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9L20 8.5M20 3.5v5h-5"/></svg></button><button class="btn ico" id="skip" aria-label="Skip intro" title="Skip" hidden><svg viewBox="3.8 3.8 16.4 16.4" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+  <div id="prog"></div>
+</div>
+
+<main id="main">
+<section class="wrap" id="about"><div class="about">
+  <div><h2>About me</h2>
+  <p>I'm Elijah Browne, a video editor at White Desk Media. I edit podcasts, interviews, social content and long form video.</p>
+  <p>Good video shouldn't be out of reach, so I keep my <a href="#pricing">pricing affordable</a>.</p>
+  <p>I take projects from the first conversation through to final delivery. My background is in educational media, so I also make instructional videos that teach people how to do something.</p></div>
+  <img class="photo" src="images/elijah-browne.jpg" width="1000" height="1499" alt="Elijah Browne, seen from behind in a graduation cap and gown, working a video switcher in a control room">
+</div></section>
+
+<section class="wrap" id="testimonial" aria-label="Testimonial" hidden><!-- Hidden for now: delete the word hidden to bring it back --><figure class="quote"><blockquote>“Your client's quote goes here. One or two sentences is plenty.”</blockquote><figcaption>Client name, company</figcaption></figure></section>
+
+<section class="wrap" id="portfolio"><h2>Portfolio</h2><div id="groups"></div></section>
+
+<section class="wrap" id="pricing"><h2>Pricing</h2><div class="tiers">
+  <div class="tier"><h3>Social media</h3><div class="price">$<b>30</b> <span>for 5 posts</span></div><ul><li>Works out to $6 a post</li><li>Sold in batches of 5</li></ul></div>
+  <div class="tier"><h3>Long form</h3><div class="price">$<b>30</b> <span>for 10 minutes</span></div><ul><li>$3 per finished minute of video</li><li>Audio only is $1.50 a minute</li></ul></div>
+  <div class="tier"><h3>Instructional</h3><div class="price">$<b>25</b> <span>per video</span></div><ul><li>Finished videos under 5 minutes</li><li>I can show it in my portfolio, and you write a short testimonial</li></ul></div>
+</div>
+<div class="tiers one">
+  <div class="tier"><h3>Filming*</h3><div class="price">$<b>50</b> <span>for up to 2 hours</span></div><ul><li>$20 for each extra hour</li><li>Travel outside New York City costs extra, and I'll quote it before you book</li><li>Editing is priced separately, at the rates above</li></ul></div>
+</div>
+<div class="tiers two">
+  <div class="tier"><h3><span class="rain">Queer-owned</span> and small business**</h3><div class="price"><b>15</b>% <span>off</span></div><ul><li>Queer-owned means majority-owned by LGBTQ+ people. For this discount, the content also has to be specifically about queer identities, such as queer lives, stories, culture or community.</li><li>Works on a single project or a series</li></ul></div>
+  <div class="tier"><h3>Series</h3><div class="price"><b>10</b>% <span>off</span></div><ul><li>Three or more videos, or three or more batches of social posts, booked together up front</li><li>50% deposit before work starts</li></ul></div>
+</div>
+<p class="deal"><strong>Discounts can't be combined.</strong> If you qualify for both, you get the bigger one. Launch pricing for my first five clients.</p>
+<p class="fine">*I only film projects that I'm also editing.<br>**A small business is one with 10 or fewer full-time employees.</p></section>
+
+<section class="wrap" id="awards"><h2>Awards</h2><ul class="awards">
+  <li>2025<div>Student Production Award, Short or Long Form Video Essay<small>National Academy of Television Arts &amp; Sciences, Upper Midwest</small></div></li>
+  <li>2023<div>Student Production Award, Music Video<small>National Academy of Television Arts &amp; Sciences, Upper Midwest</small></div></li>
+  <li>2023<div>Student Production Award, Public Affairs/Community Service<small>National Academy of Television Arts &amp; Sciences, Upper Midwest</small></div></li>
+</ul></section>
+
+<section class="wrap" id="contact"><h2>Contact me</h2><p>Have a video in mind? Send me an email.</p>
+<div><a class="mail" href="mailto:whitedeskmedia@gmail.com">whitedeskmedia@gmail.com</a></div></section>
+</main>
+
+<footer id="foot"><div class="foot"><span class="sign"><span class="rain">Edit loud<span class="dot">.</span></span> <b>Cut sharp.</b></span><nav aria-label="Social">
+<a href="https://www.instagram.com/whitedeskmedia" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/in/elijahb0509/" target="_blank" rel="noopener">LinkedIn</a><a href="https://elijahbrowne.github.io/Browne_Elijah_Resume.pdf" target="_blank" rel="noopener" id="cv">Resume</a><a href="mailto:whitedeskmedia@gmail.com">Email me</a></nav></div></footer>
+
+<dialog id="dlg" aria-labelledby="dt"><div class="top"><button class="btn" id="close">Close</button></div>
+<div class="play" id="play"><div class="frame" id="frame"></div><div><h3 id="dt"></h3><p id="dd"></p><a class="btn" id="dl" target="_blank" rel="noopener" hidden>Try it with quiz questions</a></div></div></dialog>
+
+<script>
+{
+// ---- EDIT HERE ----
+// Intro video files, e.g. "intro-wide.mp4". Both empty = no video: the page opens straight on the tagline.
+// The "You found it. Tap to enter" screen and the skip and replay buttons come back by themselves once a video is added.
+// If you only fill in one, it plays on every screen.
+const INTRO_WIDE = ""; // screens wider than they are tall: computers, sideways phones (16:9)
+const INTRO_TALL = ""; // screens taller than they are wide: upright phones and tablets (9:16)
+// video + poster: a video file and its thumbnail, kept in the "videos" folder next to this page
+// text: write [words](https://link) to add a link inside a description
+// link + linkText: optional, adds a button under the description
+// audio: true gives a Spotify embed the right shape; cover is the text on its tile
+// embed: paste the link from YouTube/Vimeo's Share > Embed, e.g. "https://www.youtube.com/embed/VIDEO_ID"
+const text = "Placeholder description. Say who the video was for, what they needed, and what you did on it.";
+const make = n => [1,2,3].map(i => ({title: n + " " + i, text, embed: ""}));
+const GROUPS = [
+  {name: "Long form media", items: [
+    {title: "Pillows & Princesses, Ep. 6: Wolfing Out with Coco Dunn", text: "A 34-minute episode of the sleepover-style talk show Pillows & Princesses, made for the YouTube channel [Roll Models](https://www.youtube.com/@RollModels-Podcast). Hosts Janie and Coco Dunn talk about werewolves in literature and pop culture.", poster: "https://i.ytimg.com/vi/ArG6w41t5Ms/hqdefault.jpg",
+     embed: "https://www.youtube.com/embed/ArG6w41t5Ms",
+     link: "https://www.youtube.com/watch?v=ArG6w41t5Ms", linkText: "Watch on YouTube"},
+    {title: "Born, Bred, Ga Dead", poster: "https://i.ytimg.com/vi/uKmxPue6kGI/hqdefault.jpg",
+     text: "A 38-minute documentary by [Extending the Link](https://www.youtube.com/@ExtendingTheLink) about climate-driven migration in The Bahamas. Bahamians on the islands, and students living in the United States, share how they're facing a changing climate. It was shown to the Prime Minister of The Bahamas in 2023 and played at COP29, the United Nations climate conference.",
+     embed: "https://www.youtube.com/embed/uKmxPue6kGI",
+     link: "https://www.youtube.com/watch?v=uKmxPue6kGI", linkText: "Watch on YouTube"},
+    {title: "What The Film: “SINNERS” Have More Fun", cover: "What The Film", audio: true,
+     text: "A 95-minute episode of the podcast [What The Film](https://open.spotify.com/show/3HnmErsfGhopS9wy7jBkqm). Hosts Kevin and Vishaal talk through Ryan Coogler's Sinners, from its take on vampires to its use of Black music traditions.",
+     embed: "https://open.spotify.com/embed/episode/5eQFayUZL6e4RPZftjhAAW",
+     link: "https://open.spotify.com/episode/5eQFayUZL6e4RPZftjhAAW", linkText: "Listen on Spotify"}
+  ]},
+  // Hidden for now. Delete the two slashes on the next line to bring the social section back.
+  // {name: "Social media posts", tall: true, items: make("Social post")},
+  {name: "Instructional", items: [
+    {title: "What to bring on your first day", video: "videos/before-you-start.mp4", poster: "videos/before-you-start.jpg",
+     text: "Jesse gets ready for day one of a first job with three things: ID, a Social Security number and bank information. The video connects each one to the reason it's needed. Made in Camtasia for Oakferry, a fictional store.",
+     link: "https://elijahbrowne.github.io/oakferry-course-cecc3efa0377/videos/before-you-start/index.html"},
+    {title: "Reading your first pay stub", video: "videos/two-weeks.mp4", poster: "videos/pay-stub.jpg",
+     text: "Jesse earned $1,440, but only $1,197.69 landed in the bank. The video walks through the pay stub one part at a time, then introduces the 50/30/20 rule. Made in Camtasia for Oakferry, a fictional store.",
+     link: "https://elijahbrowne.github.io/oakferry-course-cecc3efa0377/videos/two-weeks/index.html"}
+  ]}
+];
+// -------------------
+const $ = id => document.getElementById(id), root = document.documentElement;
+const icon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17l14-8.5z"/></svg>';
+$('groups').innerHTML = GROUPS.map((g,a) => `<div class="group ${g.tall?'tall':''}"><h3>${g.name}</h3><div class="grid ${g.items.length===2?'duo':''}">${
+  g.items.map((v,b) => `<button class="item" data-g="${a}" data-i="${b}"><span class="thumb ${v.poster||v.cover?'pic':''}">${v.poster?`<img src="${v.poster}" alt="" loading="lazy" onerror="this.remove()">`:''}${v.cover?`<span class="cover">${v.cover}<small>Podcast</small></span>`:''}${icon}</span><strong>${v.title}</strong></button>`).join('')}</div></div>`).join('');
+// Turns [words](https://link) in a description into a link
+const rich = t => t.split(/(\[[^\]]+\]\(https:[^)\s]+\))/).map(p => {
+  const m = p.match(/^\[([^\]]+)\]\((https:[^)\s]+)\)$/); if (!m) return p;
+  const a = document.createElement('a'); a.textContent = m[1]; a.href = m[2]; a.target = '_blank'; a.rel = 'noopener'; return a;
+});
+$('groups').onclick = e => {
+  const t = e.target.closest('.item'); if (!t) return;
+  const g = GROUPS[t.dataset.g], v = g.items[t.dataset.i];
+  $('play').classList.toggle('v', !!g.tall);
+  $('dt').textContent = v.title; $('dd').replaceChildren(...rich(v.text));
+  $('frame').textContent = v.embed || v.video ? '' : 'Video embed goes here';
+  $('play').classList.toggle('a', !!v.audio);
+  $('dl').hidden = !v.link; if (v.link) { $('dl').href = v.link; $('dl').textContent = v.linkText || 'Try it with quiz questions'; }
+  if (v.video) { const m = document.createElement('video'); m.src = v.video; m.poster = v.poster || ''; m.controls = m.autoplay = m.playsInline = true; m.setAttribute('aria-label', v.title); $('frame').append(m); }
+  if (v.embed) { const f = document.createElement('iframe'); f.src = v.embed; f.title = v.title; f.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media; clipboard-write'; f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin'; $('frame').append(f); }
+  $('dlg').showModal();
+};
+// Some places block Spotify and YouTube players. Show a message instead of an empty box.
+document.addEventListener('securitypolicyviolation', e => {
+  if (!/^(frame|child)-src/.test(e.effectiveDirective) || !$('frame').querySelector('iframe')) return;
+  const m = document.createElement('p'); m.className = 'blocked'; m.textContent = "The player can't load here. Use the button to open it.";
+  $('frame').replaceChildren(m);
+});
+$('close').onclick = () => $('dlg').close();
+$('dlg').onclick = e => { if (e.target === $('dlg')) $('dlg').close(); };
+$('dlg').onclose = () => { $('frame').textContent = ''; };
+
+// Dark is the default; a visitor's choice is remembered on their device
+function mode(m) { root.dataset.mode = m; $('mode').textContent = m === 'light' ? 'Dark' : 'Light'; $('mode').setAttribute('aria-label', 'Switch to ' + (m === 'light' ? 'dark' : 'light') + ' mode'); }
+let saved = 'dark'; try { saved = localStorage.getItem('wdm-mode') || 'dark'; } catch (e) {}
+mode(saved);
+$('mode').onclick = () => { const m = root.dataset.mode === 'light' ? 'dark' : 'light'; mode(m); try { localStorage.setItem('wdm-mode', m); } catch (e) {} };
+
+let video = null, raf = 0, playing = false;
+const pickIntro = () => matchMedia('(orientation: portrait)').matches ? INTRO_TALL || INTRO_WIDE : INTRO_WIDE || INTRO_TALL;
+if (pickIntro()) { video = document.createElement('video'); video.src = pickIntro(); video.playsInline = true; video.preload = 'auto'; $('blank').replaceWith(video); video.onended = finish; video.onerror = finish; }
+function lock(on) { root.classList.toggle('locked', on); $('main').inert = on; $('foot').inert = on; $('head').hidden = on; }
+function tick() {
+  const s = video.currentTime, len = video.duration || 10;
+  $('prog').style.transform = `scaleX(${Math.min(1, Math.max(0, s / len))})`;
+  // 2 seconds in: show Skip and let people scroll
+  if (s >= 2 && $('skip').hidden) { $('skip').hidden = false; lock(false); $('head').hidden = true; }
+  raf = requestAnimationFrame(tick);
+}
+function start() {
+  scrollTo({top: 0, behavior: 'instant'});
+  if (!video) return finish();
+  lock(true);
+  $('ig').hidden = $('tag').hidden = $('gate').hidden = $('skip').hidden = $('again').hidden = true;
+  // Check the screen shape again, in case the phone was turned since the page loaded
+  if (video.getAttribute('src') !== pickIntro()) video.src = pickIntro();
+  video.currentTime = 0; video.play().catch(finish);
+  playing = true; cancelAnimationFrame(raf); raf = requestAnimationFrame(tick);
+}
+function finish() {
+  playing = false;
+  cancelAnimationFrame(raf); if (video) video.pause();
+  lock(false); $('gate').hidden = $('skip').hidden = true; $('prog').style.transform = 'scaleX(0)';
+  $('tag').hidden = $('ig').hidden = false; $('again').hidden = !video;
+}
+$('gate').onclick = start; $('again').onclick = start; // Skip just ends the video, which brings up the tagline
+$('skip').onclick = finish;
+// Leaving the video early stops it, so its sound doesn't follow people down the page
+// "Cut sharp." starts whole and slices apart as people scroll
+addEventListener('scroll', () => { $('tag').style.setProperty('--p', Math.min(1, Math.max(0, scrollY / (innerHeight * .45))).toFixed(3)); if (playing && scrollY > innerHeight / 2) finish(); }, {passive: true});
+// Slide each piece of text in once, the first time people scroll down to it
+let waiting = [...document.querySelectorAll('.about p, .group h3, .item, .tier, .deal, .fine, .awards li, #contact p, #contact .mail')];
+waiting.forEach(el => {
+  el.classList.add('slide');
+  // In a row of cards, the one on the right goes first so they don't cross
+  if (el.matches('.item, .tier')) { const row = [...el.parentNode.children]; el.style.setProperty('--d', (row.length - 1 - row.indexOf(el)) * .1 + 's'); }
+  el.addEventListener('focusin', () => el.classList.add('in'));
+});
+function slide() {
+  const end = scrollY + innerHeight >= root.scrollHeight - 4;
+  waiting = waiting.filter(el => { if (!end && el.getBoundingClientRect().top > innerHeight * .85) return true; el.classList.add('in'); return false; });
+}
+addEventListener('scroll', slide, {passive: true}); addEventListener('resize', slide); requestAnimationFrame(slide);
+// Resume: downloads on Eli's own site, where the PDF sits at the top level. Anywhere else it opens in a new tab.
+if (/(^|\.)elijahbrowne\.(github\.io|com)$/.test(location.hostname)) { $('cv').href = '/Browne_Elijah_Resume.pdf'; $('cv').setAttribute('download', ''); $('cv').removeAttribute('target'); }
+// Highlight the section people are in
+const links = [...document.querySelectorAll('header nav a')], spots = links.map(a => document.querySelector(a.getAttribute('href')));
+function spy() {
+  const end = scrollY + innerHeight >= root.scrollHeight - 4;
+  let on = -1; spots.forEach((el, i) => { if (el.getBoundingClientRect().top <= innerHeight * .4) on = i; });
+  if (end && scrollY > 0) on = links.length - 1;
+  links.forEach((a, i) => i === on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+}
+addEventListener('scroll', spy, {passive: true}); addEventListener('resize', spy);
+// A direct link such as #portfolio skips the intro
+if (/^#(about|portfolio|pricing|awards|contact)$/.test(location.hash)) { finish(); document.querySelector(location.hash).scrollIntoView(); }
+else if (!video) finish(); // no intro video yet, so there's nothing to tap through
+else { $('gate').hidden = false; try { history.scrollRestoration = 'manual'; } catch (e) {} scrollTo({top: 0, behavior: 'instant'}); lock(true); }
+}
+</script>
+</body>
+</html>
