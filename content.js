@@ -676,7 +676,6 @@ DETAILS["patient-information-confidentiality-policy-review"] = {
   img: IMG.fernwood,
   embed: ["Patient privacy lesson (slides and game)", "privacy-lesson/index.html"],
   tryIt: "top",
-  tryTop: true, // Try It button sits in the first screen, under the skills line
   storyboard: "storyboard",
   body: [
     ["h2", "Summary"],
