@@ -265,6 +265,8 @@ function ProjectPage() {
   const toggle = (s) => setActive(active === s ? null : s);
   const count = (s) => (SKILL_COUNTS.find(([k]) => k === s) || [0, 0])[1];
   return (
+    <>
+    <Rail heads="main h2:not(.sr)" first="Projects" />
     <div className="home">
     <DotGrid />
     <div className="wrap sec top">
@@ -317,6 +319,7 @@ function ProjectPage() {
       </div>
     </div>
     </div>
+    </>
   );
 }
 
@@ -449,14 +452,14 @@ function Section({ s }) {
 }
 /* ---------- scroll rail (wide screens only, pages with rail: true): section list + a dial showing how far down the page you are ---------- */
 const PX_PER_PCT = 120; // dial spacing: each 1% of the page is this many pixels on the dial
-function Rail({ heads }) {
+function Rail({ heads, first = "Overview" }) {
   const [secs, setSecs] = useState([]);
   const [cur, setCur] = useState(0);
   const dial = useRef(null), mark = useRef(null), pct = useRef(null);
   const curRef = useRef(0), from = useRef(null), now = useRef(null);
   useEffect(() => {
     const els = [document.querySelector("main h1"), ...document.querySelectorAll(heads)].filter(Boolean);
-    setSecs(els.map((el, i) => ({ el, label: i ? el.textContent : "Overview" })));
+    setSecs(els.map((el, i) => ({ el, label: i ? el.textContent : first })));
     let raf = 0;
     const update = () => {
       raf = 0;
