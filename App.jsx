@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
   RESUME, EMAIL, LINKEDIN, TAGLINE, IMG, ALT, INTRO, ABOUT, PUBLICATIONS, CERTS, AWARDS, SKILLS, BUILDING,
   PROJECTS, RESOURCES, VIDEOS, DETAILS, SKILL_COUNTS, GLANCE, TOOLS, MOVED,
@@ -171,6 +171,7 @@ function Home() {
 function About() {
   return (
     <>
+      <Rail heads="main section > h2" />
       <section className="wrap sec top">
         <div className="about">
           <div>
@@ -446,6 +447,81 @@ function Section({ s }) {
     </section>
   );
 }
+/* ---------- scroll rail (wide screens only, pages with rail: true): section list + a dial showing how far down the page you are ---------- */
+const PX_PER_PCT = 120; // dial spacing: each 1% of the page is this many pixels on the dial
+function Rail({ heads }) {
+  const [secs, setSecs] = useState([]);
+  const [cur, setCur] = useState(0);
+  const dial = useRef(null), mark = useRef(null), pct = useRef(null);
+  const curRef = useRef(0), from = useRef(null), now = useRef(null);
+  useEffect(() => {
+    const els = [document.querySelector("main h1"), ...document.querySelectorAll(heads)].filter(Boolean);
+    setSecs(els.map((el, i) => ({ el, label: i ? el.textContent : "Overview" })));
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const max = document.documentElement.scrollHeight - innerHeight;
+      const p = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+      // the blue line slides down the dial as you read; the ticks roll past it like a camera wheel
+      const h = dial.current?.clientHeight || 0, y = 8 + p * (h - 16);
+      if (dial.current) dial.current.style.setProperty("--roll", `${y - p * 100 * PX_PER_PCT}px`);
+      if (mark.current) mark.current.style.transform = `translateY(${y}px)`;
+      if (pct.current) pct.current.textContent = String(Math.round(p * 100)).padStart(3, "0") + "%";
+      let c = 0;
+      els.forEach((el, i) => { if (el.getBoundingClientRect().top < innerHeight * 0.35) c = i; });
+      if (p > 0.995) c = els.length - 1;
+      if (c !== curRef.current) {
+        // remember where the new section's name sits in the "coming up" list, so it can fly up from there
+        const b = dial.current?.parentElement.querySelector(`.rail-next [data-i="${c}"]`);
+        from.current = b ? { r: b.getBoundingClientRect(), size: parseFloat(getComputedStyle(b).fontSize) } : null;
+        curRef.current = c;
+        setCur(c);
+      }
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+    // start the rail just under the sticky menu bar
+    const rail = dial.current?.parentElement, nav = document.querySelector(".nav");
+    if (rail && nav) rail.style.setProperty("--rail-top", nav.offsetHeight + 24 + "px");
+    update();
+    addEventListener("scroll", onScroll, { passive: true });
+    addEventListener("resize", onScroll);
+    return () => { removeEventListener("scroll", onScroll); removeEventListener("resize", onScroll); cancelAnimationFrame(raf); };
+  }, []);
+  // fly the current section's name from its spot at the bottom up to the top (or fade it in when scrolling back up)
+  useLayoutEffect(() => {
+    const b = now.current, f = from.current;
+    from.current = null;
+    if (!b || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!f) { b.animate([{ opacity: 0, transform: "translateY(-1rem)" }, { opacity: 1, transform: "none" }], { duration: 350, easing: "ease-out" }); return; }
+    const r = b.getBoundingClientRect(), k = f.size / parseFloat(getComputedStyle(b).fontSize);
+    b.animate([
+      { transform: `translate(${f.r.right - r.right}px, ${f.r.top - r.top}px) scale(${k})`, opacity: .6 },
+      { transform: "none", opacity: 1 },
+    ], { duration: 650, easing: "cubic-bezier(.2,.7,.2,1)" });
+  }, [cur]);
+  const go = (el) => {
+    const nav = document.querySelector(".nav")?.offsetHeight || 0;
+    scrollTo({ top: el.getBoundingClientRect().top + scrollY - nav - 24, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  };
+  const item = (s, i) => (
+    <li key={i}>
+      <button type="button" data-i={i} ref={i === cur ? now : undefined} className={(i === cur ? "now" : "") + (s.label.length > 22 ? " long" : "")} aria-current={i === cur ? "location" : undefined} onClick={() => go(s.el)}>{s.label}</button>
+    </li>
+  );
+  return (
+    <aside className="rail" aria-label="On this page">
+      {secs[cur] && <ol className="rail-now">{item(secs[cur], cur)}</ol>}
+      <ol className="rail-next">{secs.slice(cur + 1).map((s, i) => item(s, cur + 1 + i))}</ol>
+      <div className="dial" ref={dial} aria-hidden="true">
+        <div className="dial-ticks">
+          {Array.from({ length: 21 }, (_, i) => <span key={i} style={{ top: i * 5 * PX_PER_PCT }}>{i * 5}</span>)}
+        </div>
+      </div>
+      <div className="dial-mark" ref={mark} aria-hidden="true"><span ref={pct}>000%</span></div>
+    </aside>
+  );
+}
+
 function Detail({ slug }) {
   const d = DETAILS[slug];
   // On a page with sections, events name the section's project.
@@ -507,6 +583,7 @@ function Detail({ slug }) {
     : d.tryIt && <Btn href={d.tryIt} onClick={tryClick}>Try It</Btn>;
   return (
     <div className="top">
+      <Rail key={slug} heads=".detail .dbody > h2, .detail .part > h2" />
       <article className="wrap detail sec" onClick={newTab} onAuxClick={newTab}>
         <h1 className="pg">{d.title}</h1>
         {d.sub && <p className="lead">{d.sub}</p>}
@@ -916,5 +993,27 @@ th{font-family:var(--head);font-weight:500}
  .nav ul{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:.9rem;background:var(--bg);border-bottom:1px solid var(--line);padding:1rem clamp(1rem,4vw,2rem)}
  .nav ul.open{display:flex}
 }
+/* scroll rail: only on wide screens; the case study shifts left to make room for it */
+.rail{display:none}
+@media(min-width:1400px){
+main:has(.rail) .wrap{margin-left:max(2rem,calc((100vw - 300px - 1120px) / 2));margin-right:300px}
+.rail{display:flex;flex-direction:column;position:fixed;z-index:10;right:0;top:var(--rail-top,5.5rem);bottom:1.5rem;width:300px;padding-right:104px;box-sizing:border-box;text-align:right;font-family:var(--head);text-transform:uppercase;pointer-events:none}
+.rail ol{list-style:none;margin:0;padding:0}
+.rail button{pointer-events:auto;font:inherit;text-transform:inherit;text-align:right;background:none;border:0;padding:.1rem 0;cursor:pointer;color:var(--mute);opacity:.75;font-size:.82rem;letter-spacing:.06em;line-height:1.25;transition:color .2s,opacity .2s}
+.rail button:hover{color:var(--accent);opacity:1}
+.rail-now{margin:0!important}
+.rail-now button{transform-origin:right top;color:var(--ink);opacity:1;font-size:1.7rem;letter-spacing:.01em;line-height:1.1}
+.rail-next{margin-top:auto!important}
+.rail-now button.long{font-size:1.3rem}
+.dial{position:absolute;top:0;bottom:0;right:0;width:44px;overflow:hidden;border-left:1px solid var(--line);font-family:var(--mono);font-weight:300;--roll:0px}
+.dial-ticks{position:absolute;left:0;right:0;top:0;height:${100 * PX_PER_PCT}px;transform:translateY(var(--roll));
+  background:repeating-linear-gradient(to bottom,var(--line) 0 1px,transparent 1px ${PX_PER_PCT / 4}px) left top/10px 100% no-repeat,
+             repeating-linear-gradient(to bottom,var(--mute) 0 1px,transparent 1px ${PX_PER_PCT}px) left top/16px 100% no-repeat}
+.dial-ticks span{position:absolute;left:20px;font-size:.68rem;line-height:1;color:var(--mute);transform:translateY(-50%)}
+.dial-ticks span::before{content:"";position:absolute;left:-20px;top:50%;width:16px;border-top:1px solid var(--ink)}
+.dial-mark{position:absolute;top:0;right:0;width:96px;height:0;border-top:2px solid var(--accent)}
+.dial-mark span{position:absolute;right:48px;top:-1.2rem;font-size:.7rem;color:var(--accent);background:var(--bg);padding:0 .2rem}
+}
+@media print{.rail{display:none!important}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 `;
