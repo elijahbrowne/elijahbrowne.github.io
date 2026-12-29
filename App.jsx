@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
   RESUME, EMAIL, LINKEDIN, TAGLINE, IMG, ALT, INTRO, ABOUT, PUBLICATIONS, CERTS, AWARDS, SKILLS, BUILDING,
-  PROJECTS, RESOURCES, VIDEOS, DETAILS, SKILL_COUNTS, GLANCE, TOOLS, MOVED,
+  PROJECTS, RESOURCES, MEDIA_INTRO, INSTRUCTIONAL_VIDEOS, DOCUMENTARIES, DETAILS, SKILL_COUNTS, GLANCE, TOOLS, MOVED,
 } from "./content";
 
 const HEADLINE = "I turn problems into meaningful learning experiences.";
@@ -246,7 +246,58 @@ function Skills() {
   );
 }
 
+/* ---------- projects page, last section: instructional videos + documentaries ---------- */
+const PLAY = <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M7 4l13 8-13 8z" fill="currentColor" /></svg>;
+const MEDAL = <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="9" r="6" /><path d="M8.5 14L7 22l5-3 5 3-1.5-8" /></svg>;
+function VideoMultimedia() {
+  return (
+    <section id="video-multimedia" className="vm" aria-labelledby="vm-h">
+      <h2 id="vm-h">Video &amp; Multimedia</h2>
+      <p className="vm-intro">{MEDIA_INTRO}</p>
+      <h3 className="vm-sub">Instructional videos</h3>
+      <div className="grid">
+        {INSTRUCTIONAL_VIDEOS.map((v) => (
+          <article className="card vm-card" key={v.title}>
+            <a className="vm-media" href={v.video} target="_blank" rel="noreferrer" aria-label={`Play ${v.title} (opens in a new tab)`}
+              onClick={() => track("event", "watch_video", { project: "Projects page", video: v.title })}>
+              <Img src={v.img} alt={v.alt} loading="lazy" />
+              <span className="vm-play">{PLAY}</span>
+              <span className="vm-len">{v.length}</span>
+            </a>
+            <div className="card-b">
+              <p className="vm-kick">{v.kicker}</p>
+              <h4>{v.title}</h4>
+              <p>{v.about}</p>
+              <p className="vm-role"><b>My role:</b> {v.role}</p>
+              <a className="vm-link" href={v.project}>{v.link}</a>
+            </div>
+          </article>
+        ))}
+      </div>
+      <h3 className="vm-sub">Documentaries</h3>
+      <div className="grid">
+        {DOCUMENTARIES.map((d) => (
+          <article className="card vm-card" key={d.youtube}>
+            <div className="vid"><iframe src={`https://www.youtube.com/embed/${d.youtube}`} title={d.title} loading="lazy" allowFullScreen /></div>
+            <div className="card-b">
+              <p className="vm-kick">{d.kicker}{d.cc && <abbr className="vm-cc" title="Closed captions">CC</abbr>}</p>
+              <h4>{d.title}</h4>
+              <p>{d.about}</p>
+              <p className="vm-role"><b>My role:</b> {d.role}</p>
+              {d.award && <p className="vm-award">{MEDAL}<span>{d.award}</span></p>}
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 function ProjectPage() {
+  // Links like /project-page/#video-multimedia start at that section (the page draws after the browser looks for it).
+  useEffect(() => {
+    if (location.hash.length > 1) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView({ behavior: "instant" });
+  }, []);
   const [q, setQ] = useState("");
   const [active, setActive] = useState(null); // one skill at a time
   const [open, setOpen] = useState(false); // skill chips stay folded away so the projects lead the page
@@ -309,14 +360,7 @@ function ProjectPage() {
           </div></article>
         ))}
       </div>
-      <h2 className="gap">Documentaries</h2>
-      <div className="grid">
-        {VIDEOS.map((v, i) => (
-          <div className="vid" key={v}>
-            <iframe src={`https://www.youtube.com/embed/${v}`} title={`Documentary video ${i + 1} of ${VIDEOS.length}`} loading="lazy" allowFullScreen />
-          </div>
-        ))}
-      </div>
+      <VideoMultimedia />
     </div>
     </div>
     </>
@@ -895,6 +939,28 @@ input:focus,textarea:focus{outline:0;border-color:var(--accent)}
 .gap{margin-top:4rem}
 .vid{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}
 .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+/* Video & Multimedia (Projects page) */
+:root{--gold:#8A5A00}:root[data-theme="dark"]{--gold:#F2C46B}
+.vm{margin-top:4rem;padding-top:3rem;border-top:1px solid var(--line);scroll-margin-top:5rem}
+.vm>h2{margin:0}
+.vm-intro{max-width:40em;font-size:1.15rem;color:var(--mute);margin:.75rem 0 0}
+.vm-sub{font-size:1.4rem;margin:2.5rem 0 0}
+.vm-card .card-b>p{margin:0}
+.vm-card h4{font-family:var(--head);font-weight:500;font-size:1.25rem;line-height:1.25;margin:0}
+.vm-card .vid{border-radius:0;border-bottom:1px solid var(--line)}
+.vm-media{position:relative;display:block;color:#fff}
+.vm-media img{border-bottom:1px solid var(--line)}
+.site .vm a.vm-media[href]:not(.brand)::after{content:none}
+.vm-play{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(0,0,0,.72);border:2px solid #fff;display:grid;place-items:center;padding-left:4px;box-sizing:border-box;transition:transform .2s}
+.vm-media:hover .vm-play,.vm-media:focus-visible .vm-play{transform:scale(1.08)}
+.vm-len{position:absolute;right:12px;bottom:12px;background:rgba(0,0,0,.82);color:#fff;font-size:.8rem;font-weight:700;padding:.2rem .5rem;border-radius:6px}
+.vm-kick{font-family:var(--mono);font-weight:300;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:.6rem}
+.vm-cc{text-decoration:none;font-family:var(--body);font-weight:700;font-size:.72rem;letter-spacing:0;color:var(--ink);border:1px solid var(--ink);border-radius:4px;padding:0 .3rem;cursor:help}
+.vm-role{font-size:.95rem;color:var(--mute)}.vm-role b{color:var(--ink)}
+.vm-link{margin-top:auto;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;align-self:flex-start}
+.vm-link:hover{text-decoration:underline}
+.vm-award{display:flex;gap:.5rem;align-items:flex-start;font-size:.95rem;color:var(--gold);margin-top:auto!important}
+.vm-award svg{flex:none;margin-top:.25rem}
 .dhero{width:100%;height:auto;max-height:640px;object-fit:contain;display:block;border:1px solid var(--line);border-radius:14px;margin-bottom:2.5rem}.dhero.ph{height:220px;max-height:none}
 .detail.sec{padding-top:0}
 .lead{font-size:1.3rem;color:var(--mute)}

@@ -102,7 +102,35 @@ export const RESOURCES = [
   { title: "Financial Literacy Documentary Guide", img: "images/resources/financial-literacy.jpg", alt: "Preview of the Get $mart with Money documentary guide: a 3-page Cornell-notes style worksheet, customizable vocabulary section and lesson plan, for grades 3 to 12", text: "This viewing guide for the documentary Get Smart with Money helps students build real-world financial literacy as they watch. In a Cornell notes format, students track each person’s financial goals, obstacles, and outcomes, and define key terms.", href: "https://www.teacherspayteachers.com/Product/Get-Smart-With-Money-Watchers-Guide-16237306" },
   { title: "Election Day Worksheet", img: "images/resources/election-day.jpg", alt: "Preview of the Election Day: Should It Be a Holiday? worksheet, with a Video Check and Know the Facts section, noting a 2-page printable worksheet, 1-page digital worksheet and lesson plan for grades 7 to 12", text: "This worksheet asks students whether Election Day should be a national holiday. Students answer questions about a short video, check facts about how U.S. elections work, and write a paragraph defending their own position. It includes a printable and a digital version, plus a lesson plan, for grades 7–12.", href: "https://www.teacherspayteachers.com/Product/Election-Day-Worksheet-18196700" },
 ];
-export const VIDEOS = ["ISjUmAEKpYQ", "s1KcRdtSc8Q", "uKmxPue6kGI"];
+// Projects page, last section: "Video & Multimedia"
+export const MEDIA_INTRO = "Short instructional videos built for my eLearning projects, and documentaries from my years in educational media.";
+export const INSTRUCTIONAL_VIDEOS = [
+  { title: "The Wolf in Your Inbox", kicker: "Instructional video · 2026", length: "About 4½ min",
+    about: "A narrated pop-up storybook about a wolf who sends phishing emails. Learners stop at three scams to decide what they'd do, then sort real emails from fakes.",
+    role: "research, script, storyboard, editor",
+    img: "images/videos/wolf-in-your-inbox.webp", alt: "A paper wolf pops up from an open storybook in front of snowy blue houses, holding a pen and a page that reads Your Boss three times.",
+    video: "/wolf-in-your-inbox/index.html", link: "From the Wolf in Your Inbox project", project: "/project-page/the-wolf-in-your-inbox/" },
+  { title: "What to Bring on Your First Day", kicker: "Instructional video · 2026", length: "Under 2 min",
+    about: "Connects each document a new hire brings to the form it's for: the I-9, the W-4 and direct deposit. Pauses for a quiz question partway through.",
+    role: "storyboard, character design, script, editor",
+    img: "images/videos/first-day.webp", alt: "Jesse's first-day checklist listing ID, Social Security number and banking information, beside an ID card with Jesse's photo, a Social Security card and a check.",
+    video: "/oakferry-course-cecc3efa0377/videos/before-you-start/index.html", link: "From the Oakferry project", project: "/project-page/oakferry-emerging-talent-program/" },
+  { title: "Reading Your First Pay Stub", kicker: "Instructional video · 2026", length: "Under 2 min",
+    about: "Explains gross pay, deductions and net pay, then budgets the paycheck with the 50/30/20 rule. Two quiz questions use the numbers from the video.",
+    role: "storyboard, character design, script, editor",
+    img: "images/videos/pay-stub.webp", alt: "Jesse's pay stub showing gross pay of $1,440.00, $242.31 in deductions and a highlighted net pay of $1,197.69.",
+    video: "/oakferry-course-cecc3efa0377/videos/two-weeks/index.html", link: "From the Oakferry project", project: "/project-page/oakferry-emerging-talent-program/" },
+];
+export const DOCUMENTARIES = [
+  { title: "¿Dónde Vive?", youtube: "ISjUmAEKpYQ", kicker: "Documentary · 2024", cc: true,
+    about: "Diabetes in Chiapas, Mexico, and its root causes, told by the people fighting for diabetes justice there.", role: "editor",
+    award: "Student Production Award for Short or Long Form Video Essay, NATAS Upper Midwest, 2025" },
+  { title: "Born, Bred, Ga Dead", youtube: "uKmxPue6kGI", kicker: "Documentary · 2023",
+    about: "Climate change-induced migration in The Bahamas, and how Bahamian communities and students resist its impacts.", role: "editor" },
+  { title: "Diverse Bodies, Beautiful Minds: Voices of Disability Activism", youtube: "s1KcRdtSc8Q", kicker: "Documentary · 2022",
+    about: "Four short films sharing the stories of disabled and non-disabled people on disability activism.", role: "editor",
+    award: "Student Production Award for Public Affairs/Community Service, NATAS Upper Midwest, 2023" },
+];
 
 // Detail pages. Block types: h2 h3 p ul ol. Inline [text](url) links supported.
 export const DETAILS = {
