@@ -262,7 +262,6 @@ function VideoMultimedia() {
               onClick={() => track("event", "watch_video", { project: "Projects page", video: v.title })}>
               <Img src={v.img} alt={v.alt} loading="lazy" />
               <span className="vm-play">{PLAY}</span>
-              <span className="vm-len">{v.length}</span>
             </a>
             <div className="card-b">
               <p className="vm-kick">{v.kicker}</p>
@@ -280,8 +279,8 @@ function VideoMultimedia() {
           <article className="card vm-card" key={d.youtube}>
             <div className="vid"><iframe src={`https://www.youtube.com/embed/${d.youtube}`} title={d.title} loading="lazy" allowFullScreen /></div>
             <div className="card-b">
-              <p className="vm-kick">{d.kicker}{d.cc && <abbr className="vm-cc" title="Closed captions">CC</abbr>}</p>
-              <h4>{d.title}</h4>
+              <p className="vm-kick">{d.kicker}</p>
+              <h4><a className="vm-yt" href={`https://www.youtube.com/watch?v=${d.youtube}`} target="_blank" rel="noreferrer" aria-label={`Watch ${d.title} on YouTube (opens in a new tab)`}>{d.title}</a></h4>
               <p>{d.about}</p>
               <p className="vm-role"><b>My role:</b> {d.role}</p>
               {d.award && <p className="vm-award">{MEDAL}<span>{d.award}</span></p>}
@@ -763,7 +762,7 @@ export default function App() {
     }
     if (to + hash !== location.pathname + location.hash) history.pushState(null, "", to + hash);
     setPath(to);
-    if (!hash) scrollTo(0, 0);
+    if (!hash) scrollTo({ top: 0, behavior: "instant" });
   };
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -953,12 +952,16 @@ input:focus,textarea:focus{outline:0;border-color:var(--accent)}
 .site .vm a.vm-media[href]:not(.brand)::after{content:none}
 .vm-play{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(0,0,0,.72);border:2px solid #fff;display:grid;place-items:center;padding-left:4px;box-sizing:border-box;transition:transform .2s}
 .vm-media:hover .vm-play,.vm-media:focus-visible .vm-play{transform:scale(1.08)}
-.vm-len{position:absolute;right:12px;bottom:12px;background:rgba(0,0,0,.82);color:#fff;font-size:.8rem;font-weight:700;padding:.2rem .5rem;border-radius:6px}
 .vm-kick{font-family:var(--mono);font-weight:300;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:.6rem}
-.vm-cc{text-decoration:none;font-family:var(--body);font-weight:700;font-size:.72rem;letter-spacing:0;color:var(--ink);border:1px solid var(--ink);border-radius:4px;padding:0 .3rem;cursor:help}
 .vm-role{font-size:.95rem;color:var(--mute)}.vm-role b{color:var(--ink)}
 .vm-link{margin-top:auto;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;align-self:flex-start}
 .vm-link:hover{text-decoration:underline}
+/* the text part of each card is one big link (video thumbnails and YouTube players keep their own clicks) */
+.vm-card .card-b{position:relative}
+.vm-link::before,.vm-yt::before{content:"";position:absolute;inset:0;z-index:1}
+.vm-yt{color:inherit;text-decoration:none}
+.vm-card .card-b:hover .vm-yt{text-decoration:underline}
+.site .vm a.vm-yt[href]:not(.brand)::after{content:none}
 .vm-award{display:flex;gap:.5rem;align-items:flex-start;font-size:.95rem;color:var(--gold);margin-top:auto!important}
 .vm-award svg{flex:none;margin-top:.25rem}
 .dhero{width:100%;height:auto;max-height:640px;object-fit:contain;display:block;border:1px solid var(--line);border-radius:14px;margin-bottom:2.5rem}.dhero.ph{height:220px;max-height:none}
