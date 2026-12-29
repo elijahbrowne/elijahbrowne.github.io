@@ -5,5 +5,6 @@ Disallow: /Smartphone%20content%20creation/
 Disallow: /Turning%20Shoppers%20into%20Cardholders%20(1)/
 Disallow: /oakferry-course-cecc3efa0377/
 Disallow: /privacy-lesson/
+Disallow: /wolf-in-your-inbox/
 
 Sitemap: https://elijahbrowne.github.io/sitemap.xml

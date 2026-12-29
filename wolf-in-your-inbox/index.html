@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="google" value="notranslate"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="robots" content="noindex, nofollow">
+  <title>The Wolf in Your Inbox</title>
+  <link href="skins/techsmith-smart-player.min.css" rel="stylesheet"/>
+  <style>html, body { margin: 0; height: 100%; background-color: #1a1a1a; }</style>
+</head>
+<body>
+<div id="tscVideoContent"></div>
+<script src="scripts/config_xml.js"></script>
+<script>
+  var Loader=function(){};Loader.prototype={require:function(t,e){this.loadCount=0,this.totalRequired=t.length,this.callback=e;for(var a=0;a<t.length;a++)this.writeScript(t[a])},loaded:function(t){this.loadCount++,this.loadCount==this.totalRequired&&"function"==typeof this.callback&&this.callback.call()},writeScript:function(t){var e=this,a=document.createElement("script");a.type="text/javascript",a.async=!1,a.src=t,a.defer=!0,a.addEventListener("load",function(t){e.loaded(t)},!1);var i=document.getElementsByTagName("head")[0];i.appendChild(a)}};
+  // Website copy of the Camtasia export. Quiz results are not reported anywhere:
+  // the SCORM lines were left out because a normal web page has no LMS to talk to.
+  new Loader().require(["scripts/techsmith-smart-player.min.js"], function () {
+    TSC.playerConfiguration.addMediaSrc("media/wolf-in-your-inbox.mp4");
+    TSC.playerConfiguration.setXMPSrc("config.xml");
+    TSC.localizationStrings.setLanguage(TSC.languageCodes.ENGLISH);
+    TSC.playerConfiguration.setPosterImageSrc("media/FirstFrame.jpg");
+    TSC.playerConfiguration.setProcessUnicodeNames(true);
+    TSC.mediaPlayer.init("#tscVideoContent");
+  });
+</script>
+</body>
+</html>

@@ -6,6 +6,7 @@ export const LINKEDIN = "https://www.linkedin.com/in/elijahb0509/";
 export const TAGLINE = "Educator · Instructional Designer";
 
 export const IMG = {
+  wolf: "images/wolf-in-your-inbox/cover.jpg",
   home: "images/headshot.jpg",
   shoppers: "images/shoppers/slide-1.jpg",
   email: "images/email/cover.jpg",
@@ -89,6 +90,7 @@ export const PROJECTS = [
   { title: "Oakferry Emerging Talent Program", slug: "oakferry-emerging-talent-program", img: IMG.oakferry, skills: ["Onboarding Design", "Performance Support", "Microlearning", "AI Simulation Design", "Video Production", "Storyboarding", "Character Design", "AI-Assisted Design", "Assessment Design", "Feedback Design"], tools: ["Camtasia", "Claude", "Devlin.ai", "SCORM", "Moodle"], blurb: "An interactive town map that guides new grads through their first 90 days on the job, with videos, an AI practice conversation, sample documents and checklists.", imgPos: "left top", cta: "Read More" },
   { title: "Turning Shoppers into Cardholders", slug: "turning-shoppers-into-cardholders", img: IMG.shoppers, skills: ["Scenario-Based Learning", "AI Simulation Design", "Feedback Design", "Storyboarding", "Accessibility"], tools: ["Articulate Storyline 360", "Devlin.ai", "Gemini Notebook", "Canva", "JavaScript"], blurb: "I designed and developed an AI-powered sales simulation in Articulate Storyline using Devlin.ai to help retail associates practice realistic customer conversations. The experience moves beyond scripted responses by allowing learners to interact directly with an AI customer, assess the customer’s needs, respond to objections, and determine when to continue or back down from the sale.", cta: "Read More" },
   { title: "Patient Information Confidentiality Policy Review Game", slug: "patient-information-confidentiality-policy-review", img: IMG.fernwood, skills: ["Scenario-Based Learning", "Action Mapping", "Gamification", "Feedback Design", "Storyboarding"], tools: ["Claude Code", "JavaScript", "Canva", "SCORM"], cta: "Read More" },
+  { title: "The Wolf in Your Inbox", slug: "the-wolf-in-your-inbox", img: IMG.wolf, skills: ["Scenario-Based Learning", "Storytelling", "Scriptwriting", "Storyboarding", "Video Production", "Assessment Design", "AI-Assisted Design"], tools: ["Camtasia", "Claude", "ElevenLabs", "Gemini Notebook", "SCORM"], blurb: "An email training activity that teaches people to spot phishing, told as a rhyming pop-up storybook with practice questions and a final quiz.", cta: "Read More" },
   { title: "Sending a Professional Email", slug: "sending-a-professional-email", img: IMG.email, skills: ["Scenario-Based Learning", "Assessment Design", "Accessibility", "Video Production", "Storyboarding"], tools: ["Articulate Storyline 360", "Canva", "DaVinci Resolve"], cta: "Read More" },
   { title: "Smartphone Content Creation: Mastering Framing and Audio", slug: "smartphone-content-creation", img: IMG.smartphone, skills: ["Scenario-Based Learning", "Backward Design", "Assessment Design", "Video Production", "ADDIE"], tools: ["Articulate Rise 360", "Canva"], cta: "Read More" },
   { title: "Designing With Gemini Notebook", slug: "designing-with-gemini-notebook", img: IMG.stuartHall, skills: ["Microlearning", "AI-Assisted Learning", "Blended Learning", "Performance Support", "Prompt Design", "Curriculum Design", "Stakeholder Collaboration", "eLearning Development", "Media Literacy"], tools: ["Articulate Rise 360", "Gemini Notebook"], cta: "Read More" },
@@ -266,6 +268,7 @@ export const DETAILS = {
 
 // "At a glance" box at the top of each case study, for reviewers who only skim.
 export const GLANCE = {
+  "the-wolf-in-your-inbox": {"Audience": "Employees in any role at a fictional company, with any level of comfort with technology", "Deliverable": "An email safety training activity: an interactive Camtasia video of a narrated pop-up storybook, with three practice questions and a final quiz, packaged for SCORM", "Tools": "Gemini Notebook, Claude, ElevenLabs, Camtasia, SCORM", "Timeline": "3 days, from research to finished video"},
   "oakferry-emerging-talent-program": { Audience: "18-year-olds starting their first job at Oakferry, a fictional store", Deliverable: "An interactive town map with videos, an AI practice conversation, sample documents and checklists, plus a SCORM 1.2 package", Tools: "Camtasia, Claude, devlin.ai, SCORM, Moodle", Timeline: "2 days" },
   "turning-shoppers-into-cardholders": { Audience: "Retail associates at a department store (fictional BroadLane brief)", Tools: "Articulate Storyline 360, Devlin.ai, Gemini Notebook, Canva", Timeline: "Approx. 8 hours", Deliverable: "Storyline course with an embedded AI customer simulation" },
   "patient-information-confidentiality-policy-review": { Audience: "Front-desk and clinical staff at a health clinic (fictional Fernwood)", Tools: "Claude Code, HTML5, JavaScript, Canva", Timeline: "Approx. 7 hours, plus a second round for the player", Deliverable: "HTML5 eLearning module with narrated slides and a browser game, plus a SCORM package for the game" },
@@ -291,6 +294,7 @@ export const MOVED = {
 
 // Alt text, checked against the images (Nov 2026).
 export const ALT = {
+  "the-wolf-in-your-inbox": "A paper wolf rises out of a pop-up book, holding a pencil and a page that says Your Boss three times.",
   home: "Portrait of Elijah Browne",
   "oakferry-emerging-talent-program": "Illustrated town map with a red trail filled in through the first three stops: Start here, First day and Two weeks.",
   "turning-shoppers-into-cardholders": "Title slide reading BroadLane: Turning Shoppers into Cardholders, beside a photo of a cashier bagging items at a checkout",
@@ -556,6 +560,96 @@ figAfter("task-monsters", "User Interaction Model", ["carousel", "Task Monsters 
   F("Task Monsters battle screen during a break, with a blue background, the ghost at 300 of 400 HP, a 04:58 timer, and Round 2 of 4 marked Break", "Break round: the background changes color to signal the switch.", "images/task-monsters/break.jpg"),
 ], { auto: true }]);
 
+DETAILS["the-wolf-in-your-inbox"] = {
+  title: "The Wolf in Your Inbox: A Pop-Up Story About Phishing Emails",
+  desc: "An email training activity that teaches people to spot phishing, told as a rhyming pop-up storybook with Camtasia quizzes. By Elijah Browne.", // search and link-preview description
+  tryIt: "top",
+  storyboard: "storyboard",
+  embed: ["The Wolf in Your Inbox (interactive Camtasia video)", "wolf-in-your-inbox/index.html", { link: "Watch it in a new tab", allow: "fullscreen; autoplay", ratio: "16 / 9" }],
+  body: [
+    ["h2", "Summary"],
+    ["p", "The Wolf in Your Inbox is an email training activity that teaches people to spot phishing. **It is not a recertification.** There’s no certificate to renew. It’s a short story people can watch in one sitting and use the next time they open their inbox."],
+    ["p", "A wolf spends a snowy day sending fake emails. Learners follow him through a pop-up book, stop to decide what they would do, and finish by sorting real emails from scams on their own."],
+    ["fig", {"alt": "A closed blue storybook on a wooden desk, titled The Wolf in Your Inbox, with white paw prints on the cover.", "cap": "The story starts with a closed book on a desk.", "src": "images/wolf-in-your-inbox/book-cover.jpg"}],
+    ["h2", "The Challenge"],
+    ["p", "Phishing emails work because they rush people. An email says the account closes tonight or the boss needs a favor by five, and a person clicks before they think. Looking for typos doesn’t help much when the email is well written."],
+    ["p", "The audience made it harder. The activity had to work for someone in any job, whether they’re confident with technology or not, at a desk or on a phone. It also had to feel worth watching, since this is a topic people tend to tune out."],
+    ["p", "I wanted one idea to stick: when a message says “hurry,” go slow."],
+    ["h2", "Designing the Experience"],
+    ["p", "The story runs 17 pages and about four and a half minutes, not counting the questions. It opens with the wolf making his plan, moves through three scams, and ends with what to do if you already clicked."],
+    ["h3", "Based on guidance from the FBI and other federal agencies"],
+    ["p", "I started with research, using [Google’s Gemini Notebook](https://notebook.google.com/notebook/057688b5-8590-4ad6-a50c-0cfa5171afde) (formerly NotebookLM) to pull my sources together. They ranged from FBI and Federal Trade Commission (FTC) advice on phishing to playbooks companies use with their own employees. The table shows how the story lines up with public guidance from the [FBI](https://www.fbi.gov/how-we-can-help-you/scams-and-safety/common-frauds-and-scams/business-email-compromise) and the [Cybersecurity and Infrastructure Security Agency (CISA)](https://www.cisa.gov/secure-our-world/recognize-and-report-phishing), the federal agency that helps protect the country from cyberattacks."],
+    ["table", ["In the story", "What the guidance says"], [["**“Hurry” means go slow**", "The FBI says to be extra careful when someone pushes you to act fast. CISA lists urgent language as a sign of phishing."], ["**Call the vendor on the number on file**", "The FBI says to confirm any change to an account number, and to look up the phone number yourself."], ["**Use your own bookmark to sign in**", "CISA says to skip the link and go to the website on your own."], ["**Check with your manager about the gift cards**", "The FBI uses a boss asking for gift cards as an example of this scam, and says to confirm requests in person or by phone."]]],
+    ["h3", "Three scams, one trick"],
+    ["p", "Each scam follows the same steps: the email arrives, the story pauses for a question, and the next page explains the answer."],
+    ["table", ["Email", "What the wolf wants", "What the learner practices"], [["**The vendor**", "New bank details passed along by noon", "Calling the number already on file"], ["**The login**", "A password before it “expires” tonight", "Going to the site with their own bookmark"], ["**The boss**", "Gift cards by five, kept secret", "Checking with their manager through the company directory"]]],
+    ["fig", {"alt": "An open pop-up book. An email from Pinecone Paper Supply asks for new bank details to be passed along by noon. Wolf ears and a tail stick out from behind it.", "cap": "The vendor email, with the wolf’s ears and tail giving him away.", "src": "images/wolf-in-your-inbox/vendor-email.jpg"}],
+    ["fig", {"alt": "A pop-up email says Your password expires tonight, with a glowing red Sign in button and a cursor over it.", "cap": "The story pauses here so learners can choose what to do.", "src": "images/wolf-in-your-inbox/login-question.jpg"}],
+    ["h3", "An ending without shame"],
+    ["p", "Some people will click. The last part of the story shows someone who did and feels too embarrassed to say so. The message is to tell IT right away, because staying quiet only helps the wolf."],
+    ["fig", {"alt": "On the left page the wolf walks away over a snowy hill. On the right, a person with red cheeks hides behind a laptop.", "cap": "The wolf leaves with nothing, but someone who clicked is too embarrassed to say so.", "src": "images/wolf-in-your-inbox/if-you-clicked.jpg"}],
+    ["h3", "Final quiz"],
+    ["p", "In the story, the wolf’s emails have ears and a tail. In the final quiz, they don’t. Learners look at sample emails and decide which are safe and which are scams, using only what the emails say."],
+    ["fig", {"alt": "A pop-up mailbox with letters in front of it, between a red bin labeled Toss and a green bin labeled Keep.", "cap": "The last page leads into the final quiz: toss it or keep it?", "src": "images/wolf-in-your-inbox/final-quiz.jpg"}],
+    ["h2", "Design Choices"],
+    ["dl", [["A story instead of a slideshow.", "A pop-up book isn’t what people expect from email safety training. The rhyme and the wolf give learners something to remember when a real email shows up."], ["Hurry is the clue.", "Every fake email has a deadline, and most pages with one show a clock. By the third scam, learners have seen the same trick three times."], ["Emails that look like emails.", "Each scam pops up as a message with a sender, a subject line and a request. Learners practice on something close to what lands in their inbox."], ["Support that goes away.", "The ears and tail make the scams easy to spot at first. The quiz takes them away, so learners finish by doing it on their own."], ["Tips that work anywhere.", "Many people read work email on a phone, where they can’t rest a mouse on a link to check it. I kept to habits that work on any device, such as calling a number you already have."], ["A reason to care.", "Early in the story, the narrator says that the wolf only needs one click, and it could be yours. The same habits protect a personal inbox too."]]],
+    ["h2", "How It Was Made"],
+    ["h3", "The book: a Claude artifact"],
+    ["p", "The pop-up book is a Claude artifact, an interactive 3D page that runs in a web browser. I planned the learner, the scams and the questions first. Then I wrote a storyboard for all 17 pages and directed the build."],
+    ["carousel", "Storyboard: The Wolf in Your Inbox", [
+      { src: "images/wolf-in-your-inbox/storyboard/01.jpg", alt: "Storyboard slide. Opening, The Cover. The closed blue book on a wood desk.", cap: "Storyboard: The Wolf in Your Inbox." },
+      { src: "images/wolf-in-your-inbox/storyboard/02.jpg", alt: "Storyboard slide. Scene 1, The Snowy Street. Blue houses with envelopes piled on the roofs.", cap: "Storyboard: The Wolf in Your Inbox." },
+      { src: "images/wolf-in-your-inbox/storyboard/03.jpg", alt: "Storyboard slide. Scene 2, The Wolf’s Plan. The wolf writes Your Boss over and over.", cap: "Storyboard: The Wolf in Your Inbox." },
+      { src: "images/wolf-in-your-inbox/storyboard/04.jpg", alt: "Storyboard slide. Scene 3, It Could Be You. The wolf’s face fills the pop-up.", cap: "Storyboard: The Wolf in Your Inbox." },
+      { src: "images/wolf-in-your-inbox/storyboard/05.jpg", alt: "Storyboard slide. Scene 4, The Secret. An envelope stamped Hurry! behind a stop sign.", cap: "Storyboard: The Wolf in Your Inbox." },
+      { src: "images/wolf-in-your-inbox/storyboard/06.jpg", alt: "Storyboard slide. Scene 5, The Vendor’s Email. An email with new bank details and a clock at nine.", cap: "Storyboard: The Wolf in Your Inbox." },
+      { src: "images/wolf-in-your-inbox/storyboard/07.jpg", alt: "Storyboard slide. Scene 6, Quiz 1 Setup. A phone between the number in the email and the number on file.", cap: "Storyboard: The Wolf in Your Inbox." },
+      { src: "images/wolf-in-your-inbox/storyboard/08.jpg", alt: "Storyboard slide. Knowledge check asking which number you should call.", cap: "Storyboard: The Wolf in Your Inbox." },
+      { src: "images/wolf-in-your-inbox/storyboard/09.jpg", alt: "Storyboard slide. Scene 7, The Vendor Answer. The wolf answers the number from the email, and the number on file has a check mark.", cap: "Storyboard: The Wolf in Your Inbox." },
+      { src: "images/wolf-in-your-inbox/storyboard/10.jpg", alt: "Storyboard slide. Scene 8, The Login Email. A password email and a clock at noon.", cap: "Storyboard: The Wolf in Your Inbox." },
+      { src: "images/wolf-in-your-inbox/storyboard/11.jpg", alt: "Storyboard slide. Scene 9, Quiz 2 Setup. A glowing Sign in button.", cap: "Storyboard: The Wolf in Your Inbox." },
+      { src: "images/wolf-in-your-inbox/storyboard/12.jpg", alt: "Storyboard slide. Knowledge check asking for the safest way to check your account.", cap: "Storyboard: The Wolf in Your Inbox." },
+      { src: "images/wolf-in-your-inbox/storyboard/13.jpg", alt: "Storyboard slide. Scene 10, The Login Answer. The wolf behind a Sign in door, beside the real work portal.", cap: "Storyboard: The Wolf in Your Inbox." },
+      { src: "images/wolf-in-your-inbox/storyboard/14.jpg", alt: "Storyboard slide. Scene 11, The Boss’s Email. A gift card request and a clock at four.", cap: "Storyboard: The Wolf in Your Inbox." },
+      { src: "images/wolf-in-your-inbox/storyboard/15.jpg", alt: "Storyboard slide. Scene 12, Quiz 3 Setup. The email between gift cards and a company directory.", cap: "Storyboard: The Wolf in Your Inbox." },
+      { src: "images/wolf-in-your-inbox/storyboard/16.jpg", alt: "Storyboard slide. Knowledge check asking what to do when your manager sends an urgent secret.", cap: "Storyboard: The Wolf in Your Inbox." },
+      { src: "images/wolf-in-your-inbox/storyboard/17.jpg", alt: "Storyboard slide. Scene 13, The Boss Answer. The wolf’s mask slips, and the real manager has a check mark.", cap: "Storyboard: The Wolf in Your Inbox." },
+      { src: "images/wolf-in-your-inbox/storyboard/18.jpg", alt: "Storyboard slide. Scene 14, If You Clicked. The wolf walks away while a worker hides behind a laptop.", cap: "Storyboard: The Wolf in Your Inbox." },
+      { src: "images/wolf-in-your-inbox/storyboard/19.jpg", alt: "Storyboard slide. Scene 15, Tell IT. An IT worker with a lantern sends the wolf running.", cap: "Storyboard: The Wolf in Your Inbox." },
+      { src: "images/wolf-in-your-inbox/storyboard/20.jpg", alt: "Storyboard slide. Scene 16, Your Turn. A magnifying glass shows paw prints on a plain letter.", cap: "Storyboard: The Wolf in Your Inbox." },
+      { src: "images/wolf-in-your-inbox/storyboard/21.jpg", alt: "Storyboard slide. Scene 17, Final Quiz Setup. A mailbox between Toss and Keep bins.", cap: "Storyboard: The Wolf in Your Inbox." },
+      { src: "images/wolf-in-your-inbox/storyboard/22.jpg", alt: "Storyboard slide. Final quiz question about new bank details.", cap: "Storyboard: The Wolf in Your Inbox." },
+      { src: "images/wolf-in-your-inbox/storyboard/23.jpg", alt: "Storyboard slide. Final quiz question about a shared file.", cap: "Storyboard: The Wolf in Your Inbox." },
+      { src: "images/wolf-in-your-inbox/storyboard/24.jpg", alt: "Storyboard slide. Final quiz question about a secret favor.", cap: "Storyboard: The Wolf in Your Inbox." },
+      { src: "images/wolf-in-your-inbox/storyboard/25.jpg", alt: "Storyboard slide. Final quiz question about a meeting reminder.", cap: "Storyboard: The Wolf in Your Inbox." },
+      { src: "images/wolf-in-your-inbox/storyboard/26.jpg", alt: "Storyboard slide. Closing, The Back Cover. The book is small on the desk.", cap: "Storyboard: The Wolf in Your Inbox." },
+    ], { id: "storyboard", wide: true }],
+    ["h3", "The voice: ElevenLabs"],
+    ["p", "The narrator is an ElevenLabs voice. I wanted a warm storyteller, like someone reading to you on a winter night. I marked up the script with cues such as whispering, chuckling and pausing, so the wolf’s plan sounds sneaky and the tips sound calm."],
+    ["p", "I made a separate clip for each page. The clips are built into the book, and each page turns when its clip ends."],
+    ["h3", "The video: Camtasia"],
+    ["p", "On its own, the book is a story you watch. Camtasia is where it became a training activity."],
+    ["p", "I recorded the book on screen with its narration, so the page turns and the voice were already in sync. Then I edited the recording and added the questions right where the story asks them. I had planned for this in the book itself: the three question pages hold for a few extra seconds, which left a clean spot on the timeline for each quiz."],
+    ["ul", ["**The vendor:** Which number should you call?", "**The login:** What is the safest way to check your account?", "**The boss:** It’s your manager, it’s urgent and it’s a secret. What do you do?"]],
+    ["p", "The video stops at each question, so learners have to decide before the wolf’s trick is explained. The final quiz comes after the last page, when the narrator asks which letters to toss and which to keep."],
+    ["h2", "Built for an LMS"],
+    ["p", "I exported the video from Camtasia as a SCORM package, a standard that lets a learning management system (LMS) launch the activity and record the results. A company could see who finished and how they scored on the questions."],
+    ["p", "This still isn’t a recertification. The scores are there to show which tricks people miss, so the company knows what to teach next."],
+    ["h2", "How I’d Share It"],
+    ["p", "I think this activity would work best sent out alongside a slide deck of the company’s own policies. The story teaches habits that apply anywhere, like slowing down and checking first. The deck would cover what’s specific to that workplace, such as who to report a suspicious email to and how payment changes get approved."],
+    ["h2", "How I’d Measure It"],
+    ["p", "The final quiz shows whether learners can tell a scam from a safe email right after the activity. The better test comes later. In this scenario, IT sends a practice phishing email every week and about 70% of employees spot it. I’d compare that number before and after the activity. The 70% is sample data made up for this project."],
+    ["h2", "Reflection"],
+    ["p", "My first draft was about scams anyone might get, like a package that’s stuck or a friend who needs money. Moving the story into the workplace made it stronger, because every tip became something a person could do at their desk that day."],
+    ["p", "The rhyme was the hardest part. Some lines sounded good but didn’t teach the right thing, and others had the right message but didn’t sound right. I kept rewriting until they did both."],
+    ["h2", "Sources"],
+    ["p", "I collected these in a Gemini Notebook called [Recognizing and Avoiding Phishing Scams](https://notebook.google.com/notebook/057688b5-8590-4ad6-a50c-0cfa5171afde)."],
+    ["ul", ["[Business Email Compromise (BEC) Playbook](https://www.jpmorgan.com/content/dam/jpm/commercial-banking/insights/cybersecurity/defending-against-business-email-compromise.pdf), J.P. Morgan", "[Cybersecurity Awareness Toolkit](https://campusguard.com/wp-content/uploads/Cybersecurity-Awareness-Toolkit-Gone-Phishing.pdf), CampusGuard", "[Employee Clicked a Phishing Link? What to Do, Step by Step](https://mainsaildata.com/blog/employee-clicked-phishing-link-what-to-do), Mainsail Data", "[How To Recognize and Avoid Phishing Scams](https://consumer.ftc.gov/articles/how-recognize-avoid-phishing-scams), Federal Trade Commission", "[Incident Response Plan Template](https://traztech.ca/downloads/templates/incident-response-plan-template.pdf?v=1797995530), TrazTech", "[Phishing Awareness Policy Template](https://cdn.prod.website-files.com/664e6b29f3ed49c2317db2f2/6839d1e5ac9ba3c7b1852b60_Phishing%20Awareness%20Policy%20TEMPLATE.pdf)", "[Phishing Email Examples: 12 Lures Hitting Small Businesses](https://www.netsysgroup.com/blog/phishing-email-examples), The NetSys Group", "[Phishing Simulation Best Practices: 2026 Playbook](https://hoxhunt.com/blog/phishing-simulation-best-practices), Hoxhunt", "[Spoofing and Phishing](https://www.fbi.gov/how-we-can-help-you/scams-and-safety/common-frauds-and-scams/spoofing-and-phishing), Federal Bureau of Investigation (FBI)", "[The Essential Guide to Business Email Compromise](https://assets.contentstack.io/v3/assets/blt7299c7d8ec45054b/bltd89e3f88a1b41627/6adfae5470e4a5ede79039d3/The_Essential_Guilde_to_BEC.pdf), Abnormal AI"]],
+    ["h2", "Credit"],
+    ["p", "Voiceover made with [ElevenLabs](https://elevenlabs.io). Pop-up book built with Claude."],
+  ],
+};
+
 DETAILS["oakferry-emerging-talent-program"] = {
   title: "Oakferry Emerging Talent Program: A 90-Day Guide for New Grads",
   desc: "An interactive onboarding guide for 18-year-olds starting their first job, with Camtasia videos, AI feedback practice and checklists. By Elijah Browne.", // search and link-preview description
@@ -669,6 +763,16 @@ DETAILS["oakferry-emerging-talent-program"] = {
     ["p", "Adapted from “New hire guide” by [Tammy Taabassum](https://taamannae.dev/) on Claude Explore."],
   ],
 };
+// Wolf: photos beside the text, alternating sides
+{
+  const W = DETAILS["the-wolf-in-your-inbox"].body, take = (src) => { const i = W.findIndex((b) => b[0] === "fig" && b[1].src === src); return W.splice(i, 1)[0][1]; };
+  const book = take("images/wolf-in-your-inbox/book-cover.jpg"), vendor = take("images/wolf-in-your-inbox/vendor-email.jpg"), login = take("images/wolf-in-your-inbox/login-question.jpg");
+  const clicked = take("images/wolf-in-your-inbox/if-you-clicked.jpg"), quiz = take("images/wolf-in-your-inbox/final-quiz.jpg");
+  attach("the-wolf-in-your-inbox", "Summary", "right", book);
+  figAfter("the-wolf-in-your-inbox", "Three scams, one trick", ["figs", [vendor, login]]);
+  attach("the-wolf-in-your-inbox", "An ending without shame", "left", clicked);
+  attach("the-wolf-in-your-inbox", "Final quiz", "right", quiz);
+}
 attach("oakferry-emerging-talent-program", "Feedback practice with an AI manager", "left", F("Chat window where Anna thanks Jesse for coming in and says she has notes on the first 30 days, with a box to type a response.", "Anna starts the 30-day feedback conversation.", "images/oakferry/anna-feedback-chat.jpg"));
 attach("oakferry-emerging-talent-program", "Jesse and Anna", "left", F("Character sheet showing Jesse surprised, sad, pointing and nodding, and Anna idle, talking, happy and pointing.", "Jesse and Anna, with some of the animated clips used in the videos.", "images/oakferry/jesse-and-anna.jpg"));
 

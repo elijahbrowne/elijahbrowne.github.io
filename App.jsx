@@ -411,7 +411,8 @@ function Block({ b }) {
   if (t === "carousel") return <Carousel label={v} slides={w} {...(x || {})} />;
   if (t === "embed") return (
     <div className="embed" id={x}>
-      <iframe src={w} title={v} loading="lazy" allow={y?.allow || "fullscreen"} allowFullScreen />
+      <iframe src={w} title={v} loading="lazy" allow={y?.allow || "fullscreen"} allowFullScreen
+        style={y?.ratio ? { aspectRatio: y.ratio, height: "auto", minHeight: 0 } : undefined} />
       <a href={w} target="_blank" rel="noreferrer">{y?.link || "Open in a new tab"}</a>
     </div>
   );
