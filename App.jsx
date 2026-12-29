@@ -247,7 +247,7 @@ function Skills() {
 }
 
 /* ---------- projects page, last section: instructional videos + documentaries ---------- */
-const PLAY = <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M7 4l13 8-13 8z" fill="currentColor" /></svg>;
+const PLAY = <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" focusable="false"><path d="M8 4.5v15L19 12z" fill="currentColor" /></svg>;
 const MEDAL = <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="9" r="6" /><path d="M8.5 14L7 22l5-3 5 3-1.5-8" /></svg>;
 function VideoMultimedia() {
   return (
@@ -950,7 +950,7 @@ input:focus,textarea:focus{outline:0;border-color:var(--accent)}
 .vm-media{position:relative;display:block;color:#fff}
 .vm-media img{border-bottom:1px solid var(--line)}
 .site .vm a.vm-media[href]:not(.brand)::after{content:none}
-.vm-play{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(0,0,0,.72);border:2px solid #fff;display:grid;place-items:center;padding-left:4px;box-sizing:border-box;transition:transform .2s}
+.vm-play{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(0,0,0,.72);border:2px solid #fff;display:grid;place-items:center;box-sizing:border-box;transition:transform .2s}
 .vm-media:hover .vm-play,.vm-media:focus-visible .vm-play{transform:scale(1.08)}
 .vm-kick{font-family:var(--mono);font-weight:300;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:.6rem}
 .vm-role{font-size:.95rem;color:var(--mute)}.vm-role b{color:var(--ink)}

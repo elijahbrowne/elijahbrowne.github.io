@@ -123,12 +123,12 @@ export const INSTRUCTIONAL_VIDEOS = [
 ];
 export const DOCUMENTARIES = [
   { title: "¿Dónde Vive?", youtube: "ISjUmAEKpYQ", kicker: "Documentary · 2024",
-    about: "Diabetes in Chiapas, Mexico, and its root causes, told by the people fighting for diabetes justice there.", role: "editor",
+    about: "Diabetes in Chiapas, Mexico, and its root causes, told by the people fighting for diabetes justice there.", role: "filmographer, editor",
     award: "Student Production Award for Short or Long Form Video Essay, NATAS Upper Midwest, 2025" },
   { title: "Born, Bred, Ga Dead", youtube: "uKmxPue6kGI", kicker: "Documentary · 2023",
-    about: "Climate change-induced migration in The Bahamas, and how Bahamian communities and students resist its impacts.", role: "editor" },
+    about: "Climate change-induced migration in The Bahamas, and how Bahamian communities and students resist its impacts.", role: "filmographer, editor" },
   { title: "Diverse Bodies, Beautiful Minds: Voices of Disability Activism", youtube: "s1KcRdtSc8Q", kicker: "Documentary · 2022",
-    about: "Four short films sharing the stories of disabled and non-disabled people on disability activism.", role: "editor",
+    about: "Four short films sharing the stories of disabled and non-disabled people on disability activism.", role: "filmographer, editor",
     award: "Student Production Award for Public Affairs/Community Service, NATAS Upper Midwest, 2023" },
 ];
 
