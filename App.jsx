@@ -7,6 +7,10 @@ import {
 const HEADLINE = "I turn problems into meaningful learning experiences.";
 let booted = false; // typing intro plays once per visit
 
+// 2026 WRAPPED: the envelope pop-up on the home page and the rainbow button in the nav bar.
+// To take both down, change true to false. (The story itself stays at /wrapped/.)
+const SHOW_WRAPPED = true;
+
 /* ---------- helpers ---------- */
 function Img({ src, className, alt, ...r }) {
   const [ok, setOk] = useState(true);
@@ -693,6 +697,94 @@ const initTheme = () => {
 const Sun = () => <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>;
 const Moon = () => <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" /></svg>;
 
+/* ---------- 2026 Wrapped: a manila envelope opens and the story in /wrapped/ comes out ---------- */
+const WRAPPED_KEY = "wrapped-2026-seen";
+let wrappedSeen = false; // backup for browsers that block localStorage
+const sawWrapped = () => { try { return wrappedSeen || !!localStorage.getItem(WRAPPED_KEY); } catch (e) { return wrappedSeen; } };
+const markWrapped = () => { wrappedSeen = true; try { localStorage.setItem(WRAPPED_KEY, "1"); } catch (e) {} };
+function Wrapped({ onClose }) {
+  const box = useRef(null), frame = useRef(null), card = useRef(null), env = useRef(null);
+  const [open, setOpen] = useState(false); // the story is on screen
+  const [ended, setEnded] = useState(false);
+  const close = useRef(null);
+  close.current = () => { track("event", ended ? "wrapped_finish" : "wrapped_skip"); onClose(); };
+  useEffect(() => {
+    const d = box.current, html = document.documentElement, was = html.style.overflow, anims = [];
+    let live = true, ready;
+    const loaded = new Promise((ok) => { ready = ok; setTimeout(ok, 9000); });
+    if (!d.open) d.showModal();
+    d.focus();
+    html.style.overflow = "hidden";
+    const hear = (e) => {
+      if (e.source !== frame.current?.contentWindow || !e.data) return;
+      if (e.data.wrapped === "ready") ready();
+      if (e.data.wrapped === "end") setEnded(true);
+      if (e.data.wrapped === "close") close.current();
+    };
+    addEventListener("message", hear);
+    const show = () => { if (live) { setOpen(true); frame.current.focus(); } };
+    const play = async () => {
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) { await loaded; return show(); }
+      await card.current.decode().catch(() => {});
+      if (!live) return;
+      const q = (c) => env.current.querySelector(c), c = card.current;
+      const run = (el, frames, duration, easing = "ease", delay = 0, fill = "both") => {
+        const an = el.animate(frames, { duration, easing, delay, fill });
+        anims.push(an);
+        return an.finished.catch(() => {});
+      };
+      // Where the card sits inside the envelope, measured from its full-size spot
+      const E = env.current.getBoundingClientRect(), C = c.getBoundingClientRect();
+      const k = Math.min((E.width * .86) / C.width, (E.height * .9) / C.height);
+      const at = (x, y, z, turn = 0) => `translate(${x - C.left - C.width / 2}px,${y - C.top - C.height / 2}px) rotate(${turn}deg) scale(${z})`;
+      const cx = E.left + E.width / 2, inY = E.top + E.height * .52, drop = innerHeight;
+      env.current.style.visibility = "visible";
+      // 1. the envelope lands
+      await run(env.current, [
+        { transform: `translateY(${-drop}px) rotate(-14deg)` }, { transform: "translateY(0) rotate(3deg)", offset: .6 },
+        { transform: "translateY(-22px) rotate(-2deg)", offset: .78 }, { transform: "none" }], 850, "ease-out", 0, "backwards"); // no leftover transform, so the card can sit between the back and the front
+      if (!live) return;
+      // 2. the string unwinds and the flap opens
+      await run(q(".wz-string"), [{ strokeDashoffset: 0 }, { strokeDashoffset: 1 }], 450, "ease-in", 350);
+      if (!live) return;
+      await run(q(".wz-flap"), [{ transform: "rotateX(0deg)" }, { transform: "rotateX(90deg)" }], 220, "ease-in");
+      if (!live) return;
+      q(".wz-flap").classList.add("back");
+      c.style.visibility = "visible";
+      c.style.transform = at(cx, inY, k);
+      await run(q(".wz-flap"), [{ transform: "rotateX(90deg)" }, { transform: "rotateX(180deg)" }], 260, "ease-out");
+      // 3. the cover rises, then grows to full size as the envelope falls away
+      const up = at(cx, inY - E.height * .62, k * 1.03, -2);
+      await run(c, [{ transform: at(cx, inY, k) }, { transform: up }], 750, "cubic-bezier(.3,1.3,.5,1)");
+      if (!live) return;
+      for (const part of q(".wz-parts").children) run(part, [{ translate: "0 0" }, { translate: `0 ${drop}px` }], 750, "cubic-bezier(.5,0,.9,.6)");
+      await run(c, [{ transform: up }, { transform: "none" }], 850, "cubic-bezier(.6,0,.2,1)");
+      await loaded;
+      show();
+    };
+    play();
+    return () => { live = false; anims.forEach((x) => x.cancel()); removeEventListener("message", hear); html.style.overflow = was; if (d.open) d.close(); };
+  }, []);
+  return (
+    <dialog className={"wz" + (open ? " open" : "")} ref={box} tabIndex="-1" aria-label="My 2026 instructional design wrapped" onCancel={(e) => { e.preventDefault(); close.current(); }} onClick={(e) => e.stopPropagation()}>
+      <button className="wz-skip" onClick={() => close.current()}>{ended ? "Enter my site" : "Skip"}</button>
+      <div className="wz-stage">
+        <div className="wz-env" ref={env} aria-hidden="true">
+          <div className="wz-parts">
+            <div className="wz-back" />
+            <div className="wz-flap"><i /></div>
+            <div className="wz-front"><b>2026</b></div>
+            <svg className="wz-tie" viewBox="0 0 100 130"><circle cx="50" cy="30" r="15" /><circle cx="50" cy="96" r="15" /><circle className="pin" cx="50" cy="30" r="4" /><circle className="pin" cx="50" cy="96" r="4" />
+              <path className="wz-string" pathLength="1" d="M50 48C24 44 28 12 50 12 74 12 74 40 60 54L38 78C24 92 32 114 50 114 70 114 74 90 62 78L40 54C26 40 28 14 50 14" /></svg>
+          </div>
+        </div>
+        <img className="wz-card" ref={card} src="/wrapped/cover.webp" alt="" />
+        <iframe ref={frame} src="/wrapped/index.html?popup" title="My 2026 instructional design wrapped" />
+      </div>
+    </dialog>
+  );
+}
+
 /* ---------- analytics: one page view per route, plus demo, contact and download clicks ---------- */
 // Every hit is timestamped so a visitor returning after GA4's 30-minute session timeout gets a fresh page_view.
 const track = (...args) => { window.__lastHit = Date.now(); if (window.gtag) window.gtag(...args); };
@@ -738,6 +830,12 @@ export default function App() {
   const firstView = useRef(true);
   const [theme, setTheme] = useState(initTheme);
   const [menu, setMenu] = useState(false);
+  // 2026 Wrapped: opens by itself the first time someone sees the home page, and any time from the nav button.
+  const [wrapped, setWrapped] = useState(false);
+  const [homeKey, setHomeKey] = useState(0);
+  const openWrapped = (how) => { markWrapped(); setWrapped(how); track("event", "wrapped_open", { method: how }); };
+  const closeWrapped = () => { if (wrapped === "auto") { booted = false; setHomeKey((n) => n + 1); } setWrapped(false); }; // replay the typing intro they missed
+  useEffect(() => { if (SHOW_WRAPPED && path === "/" && !sawWrapped()) openWrapped("auto"); }, [path]);
   useEffect(() => {
     const f = () => setPath(location.pathname);
     addEventListener("popstate", f);
@@ -785,7 +883,7 @@ export default function App() {
     document.addEventListener("visibilitychange", f);
     return () => document.removeEventListener("visibilitychange", f);
   }, []);
-  let page = <Home />;
+  let page = <Home key={homeKey} />;
   if (parts[0] === "about") page = <About />;
   else if (parts[0] === "project-page") page = parts[1] ? <Detail slug={parts[1]} /> : <ProjectPage />;
   return (
@@ -799,6 +897,7 @@ export default function App() {
             <li><a href="/">Home</a></li>
             <li><a href="/about/">About Me</a></li>
             <li><a href="/project-page/">Project Page</a></li>
+            {SHOW_WRAPPED && <li><button className="rainbow" onClick={() => openWrapped("nav")}>2026 Wrapped</button></li>}
           </ul>
           <button className="icon" onClick={() => setTheme(theme === "dark" ? "light" : "dark")} aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}>
             {theme === "dark" ? <Sun /> : <Moon />}
@@ -819,6 +918,7 @@ export default function App() {
           </div>
         </div>
       </footer>
+      {wrapped && <Wrapped onClose={closeWrapped} />}
     </div>
   );
 }
@@ -854,6 +954,35 @@ h2{font-size:clamp(1.6rem,3vw,2.2rem)}
 .nav-r{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
 .nav ul{display:flex;gap:1.4rem;list-style:none;margin:0;padding:0}
 .nav ul a:hover{color:var(--accent)}
+.nav ul{align-items:center}
+.rainbow{font:inherit;font-weight:700;color:#14213d;border:0;border-radius:999px;padding:.45rem 1.1rem;cursor:pointer;white-space:nowrap;background:linear-gradient(90deg,#ff8f6b,#ffd45c,#8fe3a8,#9adcf7,#c4a7ff,#ffb3d3,#ff8f6b) 0 0/200% 100%;animation:rainbow 5s linear infinite;transition:transform .2s}
+.rainbow:hover{transform:scale(1.05)}
+@keyframes rainbow{to{background-position:-200% 0}}
+/* 2026 Wrapped pop-up. --z is the size of one story page: the same sum /wrapped/ uses, so the card lands exactly on the first page */
+.wz{position:fixed;inset:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;outline:0;overflow:hidden;overflow:clip;background:#101114f0;color-scheme:normal;animation:wz-in .3s}
+.wz::backdrop{background:none}
+@keyframes wz-in{from{opacity:0}}
+.wz-stage{position:absolute;inset:0;container-type:size}
+.wz iframe{position:absolute;inset:0;width:100%;height:100%;border:0;visibility:hidden;color-scheme:normal;background:none}
+.wz.open iframe{visibility:visible}.wz.open .wz-env,.wz.open .wz-card{visibility:hidden!important}
+.wz-card{--h:min(100cqh - 24px,125cqw,1350px);position:absolute;z-index:2;top:calc(var(--h)*36/1350);left:calc(50% - var(--h)*.4);width:calc(var(--h)*.8);height:var(--h);visibility:hidden}
+.wz-skip{position:absolute;z-index:9;top:calc(12px + env(safe-area-inset-top,0px));right:16px;font:700 1rem var(--body);color:#14213d;background:#fff;border:0;border-radius:999px;padding:.6rem 1.3rem;cursor:pointer}
+.wz-skip:hover{background:#ffd45c}.wz-skip:focus-visible{outline-color:#ffd45c}
+.wz-env{--w:min(78cqw,50cqh,440px);position:absolute;left:calc(50% - var(--w)/2);top:calc(56% - var(--w)*.6);width:var(--w);height:calc(var(--w)*1.24);visibility:hidden}
+.wz-parts,.wz-back,.wz-front,.wz-flap{position:absolute;inset:0}
+.wz-back{background:#b98a3e;border-radius:8px}
+.wz-front{z-index:3;border-radius:8px;display:grid;place-items:center;padding-top:26%;background:linear-gradient(#e9bf72,#dfb063);box-shadow:0 24px 60px #0007,inset 0 0 0 2px #c9984a}
+.wz-front b{font:700 calc(var(--w)*.31)/1 var(--head);letter-spacing:-.04em;color:#8c2f1b;border:calc(var(--w)*.014) solid;border-radius:calc(var(--w)*.03);padding:.04em .16em .08em;transform:rotate(-5deg);opacity:.88}
+.wz-flap{z-index:4;bottom:auto;height:36%;transform-origin:50% 0;filter:drop-shadow(0 4px 5px #0004)}
+.wz-flap i{position:absolute;inset:0;background:linear-gradient(#e3b768,#edc67c);clip-path:polygon(0 0,100% 0,100% 12%,84% 92%,80% 100%,20% 100%,16% 92%,0 12%)}
+.wz-flap.back{z-index:0;filter:none}.wz-flap.back i{background:#c4954a}
+.wz-tie{position:absolute;z-index:5;left:39%;top:23%;width:22%}
+.wz-tie circle{fill:#b5402a;stroke:#8c2f1b;stroke-width:2}.wz-tie .pin{fill:#e8c9a0;stroke:none}
+.wz-string{fill:none;stroke:#fff6e3;stroke-width:4;stroke-linecap:round;stroke-dasharray:1}
+/* Wide screens snap the first page to the middle */
+@media(min-width:800px){.wz-card{top:min(calc(var(--h)*36/1350),calc((100cqh - var(--h))/2))}}
+/* When a story page fills the width of the screen, Skip gets its own strip on top */
+@media(max-aspect-ratio:1/1){.wz{transition:background .3s}.wz.open{background:#101114}.wz-stage{top:calc(64px + env(safe-area-inset-top,0px))}}
 .pill,.icon{font:inherit;font-weight:500;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;cursor:pointer;padding:.45rem 1rem}
 .icon{display:grid;place-items:center;width:40px;height:40px;padding:0}
 .pill:hover,.icon:hover{border-color:var(--accent);color:var(--accent)}
@@ -1064,7 +1193,7 @@ th{font-family:var(--head);font-weight:500}
  .nav{flex-wrap:nowrap}
  .nav-r{gap:.6rem}
  .nav ul{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:.9rem;background:var(--bg);border-bottom:1px solid var(--line);padding:1rem clamp(1rem,4vw,2rem)}
- .nav ul.open{display:flex}
+ .nav ul.open{display:flex}.nav ul{align-items:flex-start}
 }
 /* scroll rail: only on wide screens; the case study shifts left to make room for it */
 .rail{display:none}
