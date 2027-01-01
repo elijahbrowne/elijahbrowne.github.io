@@ -660,9 +660,13 @@ function Detail({ slug }) {
             </nav>
             {d.sections.map((s) => <Section key={s.id} s={s} />)}
           </>
-        ) : d.embed ? <Block b={["embed", d.embed[0], d.embed[1], "demo", d.embed[2]]} />
+        ) : d.embed ? <>
+          <Block b={["embed", d.embed[0], d.embed[1], "demo", d.embed[2]]} />
+          <WhatNext slug={slug} />
+        </>
           : d.img ? <Img className="dhero" src={d.img} alt={alt} /> : null}
         {!d.embed && tryIt && <div className="btn-row">{tryIt}{storyboardBtn}</div>}
+        {!d.embed && !d.sections && <WhatNext slug={slug} />}
         {d.body && <div className="dbody">{d.body.map((b, i) => <Block key={i} b={b} />)}</div>}
         {tryIt && <div className="btn-row">{tryIt}{storyboardBtn}</div>}
       </article>
@@ -671,9 +675,24 @@ function Detail({ slug }) {
 }
 
 /* ---------- next steps: closes every case study. The project button leads in solid blue ---------- */
+// The project after this one on the Projects page (wraps around to the first).
+const nextProject = (slug) => { const i = PROJECTS.findIndex((p) => p.slug === slug); return i >= 0 ? PROJECTS[(i + 1) % PROJECTS.length] : null; };
+// Small "What next?" row under the demo on every case study except Gemini (its page is three projects in sections):
+// same links, classes and click tracking as Next steps below.
+function WhatNext({ slug }) {
+  const next = nextProject(slug);
+  return next && (
+    <nav className="next-mini" aria-label="What next?">
+      <p className="next-label">What next?</p>
+      <div className="btn-row">
+        <a className="btn sm" href={`/project-page/${next.slug}/`}>Next project</a>
+        <a className="btn ghost sm" href={EMAIL}>Contact me</a>
+      </div>
+    </nav>
+  );
+}
 function NextSteps({ parts }) {
-  const i = parts[0] === "project-page" && parts[1] ? PROJECTS.findIndex((p) => p.slug === parts[1]) : -1;
-  const next = i >= 0 ? PROJECTS[(i + 1) % PROJECTS.length] : null;
+  const next = parts[0] === "project-page" && parts[1] ? nextProject(parts[1]) : null;
   if (!next) return null; // case studies only: not on Home, About or the Projects page
   return (
     <section className="wrap next" aria-labelledby="next-h">
@@ -1178,8 +1197,10 @@ th{font-family:var(--head);font-weight:500}
 }
 @media(max-width:720px){.gtable{display:none}.gstack{display:grid;gap:1.5rem}}
 .next{margin-top:5rem;padding-top:2.5rem;border-top:1px solid var(--line)}
-.next h2{font-family:var(--mono);font-weight:300;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0}
-.next .btn{margin:0}
+.next h2,.next-label{font-family:var(--mono);font-weight:300;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0}
+.next .btn,.next-mini .btn{margin:0}
+.next-mini{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;margin:1rem 0 0}
+.next-mini .btn-row{margin:0;gap:.5rem}
 .foot>.wrap{position:relative;z-index:1}
 .foot{position:relative;overflow:hidden;margin-top:6rem;border-top:1px solid var(--line);padding:4rem 0;text-align:center}
 .foot p{color:var(--mute)}
